@@ -1,0 +1,41 @@
+{
+  "skill_name": "storyboard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/storyboard Here's my talking-head clip (clip.mp4). Turn it into a finished video with motion graphics.",
+      "expected_output": "Should transcribe the clip with word-level timestamps, divide it into visual beats (not a fixed count), generate an opaque 16:9 storyboard image per graphic beat with a manifest and HTML preview, build an HTML and React file per graphic beat matched to its image via a screenshot feedback loop, assemble a Remotion composition with components animating in on the words that reference them, render the final video with the graphics incorporated over the source clip and its original audio, and copy the MP4 to ~/Downloads — all without stopping for review.",
+      "assertions": [
+        "Runs all four stages without stopping for review",
+        "Creates both an HTML and a React file per graphic beat and compares screenshots against the storyboard image",
+        "Times component animations to the transcript word timestamps",
+        "Renders the final video with source audio and copies it to ~/Downloads"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "$storyboard I approved beats 1-4 in the preview, now build the Remotion scenes for them.",
+      "expected_output": "Should enter scene/build mode only for the approved beats, create HTML/React/TypeScript scenes that reproduce each approved storyboard image, animate with useCurrentFrame()/spring()/interpolate() (not CSS transitions), keep full-background graphics opaque, render a frame and compare it against the approved storyboard image before calling a scene done, and update the implementation preview with links to each scene/source image/rendered frame.",
+      "assertions": [
+        "Only builds the approved beats, not unapproved ones",
+        "Uses useCurrentFrame()/spring()/interpolate() rather than CSS transitions or Tailwind animation classes",
+        "Renders and compares a frame against the approved storyboard image before declaring a scene complete",
+        "Updates the implementation preview with scene/source/render links"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "$storyboard Scenes are built for my talking-head video. Beat 3 is a lower-third callout over me talking, and beats 5 and 6 are full-screen graphics with about half a second of me on camera between them. Check it all over before I render.",
+      "expected_output": "Should render frames sampled across each beat (not just the first frame) composited over the source video, confirm the beat 3 callout never overlaps the speaker's face and reposition or shrink it if it does, and flag the ~0.5s return to footage between beats 5 and 6 as a glitch — merging the two full-screen graphics into one continuous run rather than cutting back to the speaker for under a second.",
+      "assertions": [
+        "Renders and inspects composited frames rather than reviewing from code",
+        "Samples frames across the whole overlay beat, not only its first frame",
+        "Moves or resizes the callout if it overlaps the face, instead of just lowering opacity",
+        "Merges beats 5 and 6 into one continuous graphic run because the footage gap is under ~1s"
+      ],
+      "files": []
+    }
+  ]
+}
