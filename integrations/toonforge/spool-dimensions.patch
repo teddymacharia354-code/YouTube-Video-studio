@@ -1,0 +1,16 @@
+--- a/src/toonforge/studio/render.py
++++ b/src/toonforge/studio/render.py
+@@ -473,5 +473,5 @@
+             try:
+                 if manifest:
+-                    frames = spooled_images(manifest, temporary)
++                    frames = spooled_images(manifest, temporary, width, height)
+                     on_frame = (
+                         (lambda done, count: progress(count + done, 2 * count))
+@@ -577,5 +577,5 @@
+
+
+-def spooled_images(manifest, directory):
++def spooled_images(manifest, directory, width, height):
+     previous = ""
+     data = b""

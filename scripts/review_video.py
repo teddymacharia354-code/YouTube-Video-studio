@@ -26,11 +26,22 @@ PLATFORMS = {
 }
 
 
+try:
+    from production.quality import probe as media_probe
+    from toonforge.render.ffmpeg import executable
+except ImportError:
+    media_probe = None
+
+
 def sh(cmd, text=True):
+    if media_probe and cmd[0]=="ffmpeg":
+        cmd=[executable(),"-threads","1","-filter_threads","1",*cmd[1:]]
     return subprocess.run(cmd, capture_output=True, text=text)
 
 
 def probe(path):
+    if media_probe:
+        return media_probe(path)
     r = sh(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path)])
     return json.loads(r.stdout)
 

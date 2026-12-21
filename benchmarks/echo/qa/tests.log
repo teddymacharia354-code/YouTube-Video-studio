@@ -1,0 +1,4 @@
+start MiB available RAM, swap, disk, CPU load (257, 0, 11169, 0.37)
+...........................................                              [100%]
+43 passed in 10.47s
+minimum observed available RAM MiB 106

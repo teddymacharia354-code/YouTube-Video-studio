@@ -1,0 +1,21 @@
+{
+  "mouth_frames": [
+    78,
+    80,
+    82,
+    87,
+    92,
+    95,
+    96,
+    98,
+    100,
+    102,
+    107,
+    112
+  ],
+  "pixels_changed_over_32_at_14": 59,
+  "pixels_changed_over_32_at_162": 1104,
+  "audio_offset_samples": -8,
+  "audio_correlation": 0.9999268924315595,
+  "audio_sample_rate": 24000
+}

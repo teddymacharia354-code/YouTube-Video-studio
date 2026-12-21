@@ -1,0 +1,46 @@
+{
+  "video": "benchmarks/echo/master/video.mp4",
+  "result": "PASS",
+  "spec": {
+    "w": 1280,
+    "h": 720,
+    "fps": 24.0,
+    "duration": 15.0,
+    "pix_fmt": "yuv420p",
+    "codec": "h264",
+    "audio": "aac"
+  },
+  "loudness": {
+    "lufs": -15.7,
+    "lra": 5.0,
+    "tp": -2.0
+  },
+  "hook": {
+    "frame0_has_content": true,
+    "first_motion_s": 0.03333333333333333,
+    "cuts_in_hook": [],
+    "motion_energy": 1.7526645778299688,
+    "visual_events": 1
+  },
+  "ending": {
+    "end_motion": 1.0579667997856934
+  },
+  "pacing": {
+    "cuts": 5,
+    "cuts_per_min": 20.0,
+    "avg_shot_s": 2.5,
+    "longest_shot_s": 4.2
+  },
+  "captions": {
+    "cues": 3
+  },
+  "fails": [],
+  "warnings": [
+    "audio ends abruptly (last 0.35s mean -21 dB; fade the tail)",
+    "HOOK: no cut/reframe in the first seconds; check the hook strip for a visual that sells the promise",
+    "first caption starts at 2.7s"
+  ],
+  "notes": [],
+  "static_spans": [],
+  "black": []
+}

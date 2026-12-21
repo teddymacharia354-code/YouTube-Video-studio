@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{margin:0;color:#fff4d4;font: bold 16px sans-serif}
+section{position:absolute;right:30px;top:42px;width:265px;height:250px;background:#123341;border-radius:24px;border:2px solid #63958c}
+h1{font: bold 22px sans-serif;margin:23px 0 6px 22px}
+small{margin-left:22px;color:#9cdbcb;letter-spacing:2px;font-size:11px}
+svg{position:absolute;left:17px;top:78px}
+</style>
+<section><h1>The apple disagrees.</h1><small>02 &nbsp; • &nbsp; OBSERVATION</small>
+<svg width="225" height="160" viewBox="0 0 225 160" fill="none">
+<path d="M19 25H213M19 60H213M19 95H213M19 130H213M20 24V130M68 24V130M116 24V130M164 24V130M212 24V130" stroke="#315264"/>
+<path d="M20 71 Q98 65 192 129" stroke="#8bc7bd" stroke-width="2" stroke-dasharray="4 5"/>
+<path id="arc" d="M20 71 Q120 77 192 10" stroke="#ffac55" stroke-linecap="round" stroke-width="5"/>
+<circle id="point" r="8" fill="#ff6659" stroke="#fff4d4" stroke-width="3"/>
+<text x="90" y="148" fill="#b2dfd7" font-size="12">Expected path</text>
+</svg></section>
+<script>
+const line=document.querySelector('#arc'),dot=document.querySelector('#point'),L=line.getTotalLength();
+const cursor={distance:0};
+function paint() {
+  const d=cursor.distance,q=line.getPointAtLength(d);
+  line.style.strokeDasharray=d+' '+(L+1);
+  dot.setAttribute('cx',q.x);
+  dot.setAttribute('cy',q.y);
+}
+paint();
+window.__tl=gsap.timeline({paused:true}).to(cursor,{distance:L,duration:1.65,ease:'power2.inOut',onUpdate:paint});
+</script>

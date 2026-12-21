@@ -1,0 +1,351 @@
+{
+  "title": "GSAP capture and character overlay test",
+  "width": 640,
+  "height": 360,
+  "fps": 24,
+  "brief": "Show the predicted trajectory, then have the courier present it.",
+  "profiles": {
+    "default": {
+      "voice": "af_bella",
+      "visemes": {
+        "A": "flat",
+        "B": "teeth",
+        "C": "talk",
+        "D": "gasp",
+        "E": "round",
+        "F": "round",
+        "G": "teeth",
+        "H": "talk",
+        "X": "flat"
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "chart",
+      "intent": "Explain the unexpected trajectory on a graph.",
+      "frames": 48,
+      "html": "full.html",
+      "background": "#0a2432",
+      "events": [
+        {
+          "frame": 1,
+          "kind": "click"
+        }
+      ]
+    },
+    {
+      "id": "aside",
+      "intent": "The courier follows the plotted path and presents the evidence.",
+      "frames": 60,
+      "html": "diagram.html",
+      "background": "#0a2432",
+      "rig": "../../../orchard/rig.json",
+      "actions": [
+        {
+          "tracks": {
+            "actor.xy": [
+              [
+                0,
+                [
+                  176,
+                  236
+                ]
+              ],
+              [
+                18,
+                [
+                  177,
+                  239
+                ]
+              ],
+              [
+                30,
+                [
+                  183,
+                  232
+                ]
+              ],
+              [
+                44,
+                [
+                  178,
+                  236
+                ]
+              ]
+            ],
+            "upper.angle": [
+              [
+                0,
+                0
+              ],
+              [
+                14,
+                -6
+              ],
+              [
+                31,
+                13
+              ],
+              [
+                44,
+                3
+              ]
+            ],
+            "head.angle": [
+              [
+                0,
+                3
+              ],
+              [
+                27,
+                -10
+              ],
+              [
+                44,
+                -4
+              ]
+            ],
+            "glance.xy": [
+              [
+                0,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                29,
+                [
+                  4,
+                  -3
+                ]
+              ],
+              [
+                45,
+                [
+                  3,
+                  -2
+                ]
+              ],
+              [
+                48,
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "brows.angle": [
+              [
+                0,
+                -3
+              ],
+              [
+                44,
+                -6
+              ],
+              [
+                49,
+                9
+              ]
+            ],
+            "eyes.scale": [
+              [
+                0,
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                45,
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                50,
+                [
+                  1,
+                  0.68
+                ]
+              ]
+            ],
+            "mouth.choice": [
+              [
+                0,
+                "flat"
+              ],
+              [
+                21,
+                "round"
+              ],
+              [
+                46,
+                "smile"
+              ]
+            ],
+            "reach": [
+              [
+                0,
+                [
+                  -13,
+                  3
+                ],
+                "smooth",
+                -12
+              ],
+              [
+                16,
+                [
+                  11,
+                  -35
+                ]
+              ],
+              [
+                33,
+                [
+                  58,
+                  -77
+                ]
+              ],
+              [
+                46,
+                [
+                  52,
+                  -73
+                ]
+              ],
+              [
+                59,
+                [
+                  47,
+                  -67
+                ]
+              ]
+            ],
+            "hand.angle": [
+              [
+                0,
+                53
+              ],
+              [
+                23,
+                -30
+              ],
+              [
+                37,
+                -42
+              ],
+              [
+                55,
+                0
+              ]
+            ],
+            "fingers.choice": [
+              [
+                0,
+                "loose"
+              ],
+              [
+                15,
+                "point"
+              ],
+              [
+                47,
+                "open"
+              ]
+            ],
+            "flick": [
+              [
+                0,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                25,
+                [
+                  5,
+                  9
+                ]
+              ],
+              [
+                37,
+                [
+                  -4,
+                  -6
+                ]
+              ],
+              [
+                54,
+                [
+                  6,
+                  4
+                ]
+              ]
+            ],
+            "apple.opacity": [
+              [
+                0,
+                0
+              ]
+            ],
+            "appleShadow.opacity": [
+              [
+                0,
+                0
+              ]
+            ],
+            "trail.opacity": [
+              [
+                0,
+                0
+              ]
+            ],
+            "shock.opacity": [
+              [
+                0,
+                0
+              ]
+            ],
+            "contact.xy": [
+              [
+                0,
+                [
+                  177,
+                  291
+                ]
+              ]
+            ],
+            "closed.opacity": [
+              [
+                0,
+                0
+              ]
+            ],
+            "knee": [
+              [
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "frame": 34,
+          "kind": "pop"
+        }
+      ]
+    }
+  ],
+  "target_lufs": -14
+}

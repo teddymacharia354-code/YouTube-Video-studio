@@ -1,0 +1,948 @@
+{
+  "chains": [
+    {
+      "root": [
+        -17,
+        -42
+      ],
+      "lengths": [
+        38,
+        36
+      ],
+      "target": "reach",
+      "elbow": "elbow",
+      "wrist": "wrist",
+      "stretch": 1.24,
+      "bend": -1
+    }
+  ],
+  "nodes": [
+    {
+      "id": "contact",
+      "art": {
+        "kind": "ellipse",
+        "x": 0,
+        "y": 0,
+        "width": 103,
+        "height": 16,
+        "fill": "#391f39aa",
+        "stroke": "none",
+        "stroke_width": 2
+      }
+    },
+    {
+      "id": "appleShadow",
+      "art": {
+        "kind": "ellipse",
+        "x": 0,
+        "y": 0,
+        "width": 58,
+        "height": 8,
+        "fill": "#432c43aa",
+        "stroke": "none",
+        "stroke_width": 2
+      }
+    },
+    {
+      "id": "actor",
+      "children": [
+        {
+          "id": "backLeg",
+          "children": [
+            {
+              "id": "bPants",
+              "art": {
+                "kind": "path",
+                "d": "M5 -7 Q14 -15 24 -5 Q24 8 26 17 L25 38 L9 40 L4 19Z",
+                "fill": "#293855",
+                "stroke": "#261e32",
+                "stroke_width": 3
+              },
+              "pins": [
+                {
+                  "center": [
+                    18,
+                    17
+                  ],
+                  "radius": 24,
+                  "track": "knee"
+                }
+              ]
+            },
+            {
+              "id": "bShoe",
+              "children": [
+                {
+                  "id": "bBoot",
+                  "art": {
+                    "kind": "path",
+                    "d": "M8 31 L26 30 L27 39 Q43 39 45 48 Q46 55 28 55 L7 55Z",
+                    "fill": "#392942",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "bSole",
+                  "art": {
+                    "kind": "path",
+                    "d": "M8 50 L44 48 Q43 56 7 55Z",
+                    "fill": "#ce7642",
+                    "stroke": "#261e32",
+                    "stroke_width": 1.8
+                  }
+                }
+              ],
+              "pivot": [
+                17,
+                47
+              ]
+            }
+          ],
+          "pivot": [
+            14,
+            0
+          ]
+        },
+        {
+          "id": "frontLeg",
+          "children": [
+            {
+              "id": "pants",
+              "art": {
+                "kind": "path",
+                "d": "M-25 -8 Q-13 -13 -4 -5 L-5 35 Q-14 41 -23 36 L-26 17Z",
+                "fill": "#445476",
+                "stroke": "#261e32",
+                "stroke_width": 3
+              },
+              "correct": {
+                "track": "bend",
+                "d": "M-25 -8 Q-13 -13 -4 -5 L-1 25 Q-14 32 -23 30 L-32 11Z"
+              }
+            },
+            {
+              "id": "boot",
+              "children": [
+                {
+                  "id": "shoe",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-25 30 L-4 29 L-3 39 Q17 40 16 49 Q16 55 -6 55 L-25 55Z",
+                    "fill": "#6a3541",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "sole",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-25 49 Q-12 51 15 48 Q15 56 -25 55Z",
+                    "fill": "#ffae53",
+                    "stroke": "#261e32",
+                    "stroke_width": 1.9
+                  }
+                },
+                {
+                  "id": "laces",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-11 36 L-3 34 M-9 40 L0 38",
+                    "fill": "none",
+                    "stroke": "#ffebbf",
+                    "stroke_width": 2
+                  }
+                }
+              ],
+              "pivot": [
+                -15,
+                45
+              ]
+            }
+          ],
+          "pivot": [
+            -15,
+            0
+          ]
+        },
+        {
+          "id": "tail",
+          "art": {
+            "kind": "ellipse",
+            "x": -34,
+            "y": -4,
+            "width": 29,
+            "height": 24,
+            "fill": "#ffebbf",
+            "stroke": "#261e32",
+            "stroke_width": 3
+          }
+        },
+        {
+          "id": "upper",
+          "children": [
+            {
+              "id": "rearArm",
+              "children": [
+                {
+                  "id": "rear",
+                  "art": {
+                    "kind": "path",
+                    "d": "M10 -49 L26 -46 Q28 -25 36 -10 L22 -4 Q9 -20 10 -49Z",
+                    "fill": "#cd592f",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "paw",
+                  "art": {
+                    "kind": "path",
+                    "d": "M22 -5 Q21 9 29 10 Q40 13 40 1 Q42 -5 34 -10Z",
+                    "fill": "#ffebbf",
+                    "stroke": "#261e32",
+                    "stroke_width": 2.4
+                  }
+                }
+              ],
+              "pivot": [
+                15,
+                -47
+              ]
+            },
+            {
+              "id": "scarf",
+              "children": [
+                {
+                  "id": "cloth",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-16 -60 C-48 -64 -57 -44 -82 -54 L-72 -43 L-83 -37 Q-64 -30 -48 -42 Q-36 -54 -16 -50Z",
+                    "fill": "#28b9af",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  },
+                  "pins": [
+                    {
+                      "center": [
+                        -78,
+                        -44
+                      ],
+                      "radius": 50,
+                      "track": "flick"
+                    }
+                  ]
+                },
+                {
+                  "id": "stripe",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-64 -49 L-59 -39 M-58 -49 L-54 -41",
+                    "fill": "none",
+                    "stroke": "#ffebbf",
+                    "stroke_width": 2.3
+                  },
+                  "pins": [
+                    {
+                      "center": [
+                        -78,
+                        -44
+                      ],
+                      "radius": 50,
+                      "track": "flick"
+                    }
+                  ]
+                }
+              ],
+              "pivot": [
+                -17,
+                -57
+              ]
+            },
+            {
+              "id": "coat",
+              "children": [
+                {
+                  "id": "jacket",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-20 -59 C-12 -69 16 -65 21 -56 Q21 -32 35 -4 Q17 8 -9 5 L-13 1 L-15 7 Q-27 9 -39 2 Q-25 -26 -20 -59Z",
+                    "fill": "#ffb135",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "fold",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-25 -37 Q-13 -13 4 -10 L-5 4 L-12 -1 L-15 4 L-36 1 Z",
+                    "fill": "#df642e",
+                    "stroke": "none",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "panel",
+                  "art": {
+                    "kind": "path",
+                    "d": "M11 -47 Q8 -22 17 1 M13 -15 L26 -18",
+                    "fill": "none",
+                    "stroke": "#8c4030",
+                    "stroke_width": 2
+                  }
+                },
+                {
+                  "id": "lapel",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-1 -49 L9 -33 L18 -53Z",
+                    "fill": "#ffdf89",
+                    "stroke": "#261e32",
+                    "stroke_width": 2
+                  }
+                },
+                {
+                  "id": "button1",
+                  "art": {
+                    "kind": "ellipse",
+                    "x": 17,
+                    "y": -29,
+                    "width": 5,
+                    "height": 5,
+                    "fill": "#ffebbf",
+                    "stroke": "#261e32",
+                    "stroke_width": 1.6
+                  }
+                },
+                {
+                  "id": "button2",
+                  "art": {
+                    "kind": "ellipse",
+                    "x": 21,
+                    "y": -9,
+                    "width": 5,
+                    "height": 5,
+                    "fill": "#ffebbf",
+                    "stroke": "#261e32",
+                    "stroke_width": 1.6
+                  }
+                },
+                {
+                  "id": "belt",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-24 -46 Q-1 -31 30 -23 L31 -16 Q1 -20 -25 -38Z",
+                    "fill": "#a74a37",
+                    "stroke": "#261e32",
+                    "stroke_width": 2
+                  }
+                },
+                {
+                  "id": "pack",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-33 -30 L-11 -25 L-14 -4 Q-31 1 -43 -11Z",
+                    "fill": "#944335",
+                    "stroke": "#261e32",
+                    "stroke_width": 2.5
+                  }
+                },
+                {
+                  "id": "flap",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-35 -31 L-10 -26 Q-14 -12 -30 -17 Q-42 -21 -35 -31Z",
+                    "fill": "#d97841",
+                    "stroke": "#261e32",
+                    "stroke_width": 2
+                  }
+                },
+                {
+                  "id": "buckle",
+                  "art": {
+                    "kind": "ellipse",
+                    "x": -23,
+                    "y": -20,
+                    "width": 5,
+                    "height": 5,
+                    "fill": "#ffce6d",
+                    "stroke": "#261e32",
+                    "stroke_width": 1.3
+                  }
+                }
+              ],
+              "pivot": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": "collar",
+              "children": [
+                {
+                  "id": "loop",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-28 -68 Q-10 -60 21 -67 Q31 -69 29 -56 Q9 -43 -22 -51 Q-34 -55 -28 -68Z",
+                    "fill": "#28b9af",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "shadowFold",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-26 -62 Q-19 -52 23 -57 Q11 -48 -21 -53Z",
+                    "fill": "#18516a",
+                    "stroke": "none",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "knot",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-23 -67 Q-39 -69 -34 -55 Q-31 -49 -22 -54 L-18 -63Z",
+                    "fill": "#28b9af",
+                    "stroke": "#261e32",
+                    "stroke_width": 2
+                  }
+                }
+              ],
+              "pivot": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": "head",
+              "children": [
+                {
+                  "id": "farEar",
+                  "children": [
+                    {
+                      "id": "farShell",
+                      "art": {
+                        "kind": "path",
+                        "d": "M8 -116 C-8 -163 -4 -205 12 -202 Q34 -200 21 -118 Z",
+                        "fill": "#9f3831",
+                        "stroke": "#261e32",
+                        "stroke_width": 3
+                      }
+                    },
+                    {
+                      "id": "farLining",
+                      "art": {
+                        "kind": "path",
+                        "d": "M13 -135 Q0 -195 13 -194 Q25 -192 13 -135Z",
+                        "fill": "#ff9671",
+                        "stroke": "none",
+                        "stroke_width": 3
+                      }
+                    }
+                  ],
+                  "pivot": [
+                    12,
+                    -117
+                  ]
+                },
+                {
+                  "id": "nearEar",
+                  "children": [
+                    {
+                      "id": "shell",
+                      "art": {
+                        "kind": "path",
+                        "d": "M-24 -109 C-55 -140 -69 -193 -50 -195 Q-39 -199 -26 -175 L-26 -166 L-20 -166 Q-9 -145 -6 -114Z",
+                        "fill": "#df6738",
+                        "stroke": "#261e32",
+                        "stroke_width": 3
+                      }
+                    },
+                    {
+                      "id": "lining",
+                      "art": {
+                        "kind": "path",
+                        "d": "M-22 -121 C-44 -151 -58 -183 -49 -185 Q-37 -188 -17 -127Z",
+                        "fill": "#fe9776",
+                        "stroke": "none",
+                        "stroke_width": 3
+                      }
+                    },
+                    {
+                      "id": "innerShade",
+                      "art": {
+                        "kind": "path",
+                        "d": "M-22 -121 Q-40 -144 -45 -165 Q-31 -158 -22 -121Z",
+                        "fill": "#9f3831",
+                        "stroke": "none",
+                        "stroke_width": 3
+                      }
+                    }
+                  ],
+                  "pivot": [
+                    -14,
+                    -115
+                  ]
+                },
+                {
+                  "id": "crown",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-38 -89 C-43 -113 -29 -132 -13 -135 L-22 -143 Q-9 -146 -2 -138 L3 -145 Q12 -141 11 -134 C33 -130 39 -112 38 -99 Q55 -95 43 -82 C36 -69 19 -62 -3 -62 Q-29 -60 -44 -78 L-36 -77 L-48 -92 Z",
+                    "fill": "#df6738",
+                    "stroke": "#261e32",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "cheekShade",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-39 -83 Q-33 -70 -13 -73 L25 -70 Q0 -51 -39 -83Z",
+                    "fill": "#9f3831",
+                    "stroke": "none",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "browLight",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-30 -118 Q-20 -135 4 -132 Q-15 -129 -30 -118Z",
+                    "fill": "#ffae54",
+                    "stroke": "none",
+                    "stroke_width": 3
+                  }
+                },
+                {
+                  "id": "face",
+                  "children": [
+                    {
+                      "id": "muzzle",
+                      "art": {
+                        "kind": "path",
+                        "d": "M-32 -91 Q-23 -89 -17 -111 C-9 -132 8 -120 11 -107 C24 -132 35 -116 36 -99 L44 -95 Q49 -92 41 -82 Q15 -57 -15 -71 L-32 -83 L-23 -82Z",
+                        "fill": "#ffebbf",
+                        "stroke": "none",
+                        "stroke_width": 3
+                      }
+                    },
+                    {
+                      "id": "eyes",
+                      "children": [
+                        {
+                          "id": "eyeL",
+                          "art": {
+                            "kind": "ellipse",
+                            "x": -3,
+                            "y": -100,
+                            "width": 19,
+                            "height": 26,
+                            "fill": "#fffef0",
+                            "stroke": "#261e32",
+                            "stroke_width": 2.1
+                          }
+                        },
+                        {
+                          "id": "eyeR",
+                          "art": {
+                            "kind": "ellipse",
+                            "x": 25,
+                            "y": -101,
+                            "width": 15,
+                            "height": 24,
+                            "fill": "#fffef0",
+                            "stroke": "#261e32",
+                            "stroke_width": 2.1
+                          }
+                        },
+                        {
+                          "id": "glance",
+                          "children": [
+                            {
+                              "id": "pL",
+                              "art": {
+                                "kind": "ellipse",
+                                "x": -2,
+                                "y": -99,
+                                "width": 10,
+                                "height": 17,
+                                "fill": "#261e32",
+                                "stroke": "none",
+                                "stroke_width": 2
+                              }
+                            },
+                            {
+                              "id": "pR",
+                              "art": {
+                                "kind": "ellipse",
+                                "x": 25,
+                                "y": -100,
+                                "width": 9,
+                                "height": 16,
+                                "fill": "#261e32",
+                                "stroke": "none",
+                                "stroke_width": 2
+                              }
+                            },
+                            {
+                              "id": "dotL",
+                              "art": {
+                                "kind": "ellipse",
+                                "x": -1,
+                                "y": -103,
+                                "width": 4,
+                                "height": 4,
+                                "fill": "#ffffff",
+                                "stroke": "none",
+                                "stroke_width": 2
+                              }
+                            },
+                            {
+                              "id": "dotR",
+                              "art": {
+                                "kind": "ellipse",
+                                "x": 26,
+                                "y": -104,
+                                "width": 3,
+                                "height": 3,
+                                "fill": "#ffffff",
+                                "stroke": "none",
+                                "stroke_width": 2
+                              }
+                            }
+                          ],
+                          "pivot": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "pivot": [
+                        10,
+                        -98
+                      ]
+                    },
+                    {
+                      "id": "closed",
+                      "art": {
+                        "kind": "path",
+                        "d": "M-14 -98 Q-7 -94 6 -98 M17 -98 Q25 -94 34 -99",
+                        "fill": "none",
+                        "stroke": "#261e32",
+                        "stroke_width": 3.7
+                      }
+                    },
+                    {
+                      "id": "brows",
+                      "children": [
+                        {
+                          "id": "browL",
+                          "art": {
+                            "kind": "path",
+                            "d": "M-17 -116 Q-8 -128 3 -119 Q-7 -121 -17 -116Z",
+                            "fill": "#261e32",
+                            "stroke": "#261e32",
+                            "stroke_width": 1.5
+                          }
+                        },
+                        {
+                          "id": "browR",
+                          "art": {
+                            "kind": "path",
+                            "d": "M18 -117 Q24 -125 33 -118 Q26 -120 18 -117Z",
+                            "fill": "#261e32",
+                            "stroke": "#261e32",
+                            "stroke_width": 1.5
+                          }
+                        }
+                      ],
+                      "pivot": [
+                        8,
+                        -118
+                      ]
+                    },
+                    {
+                      "id": "nose",
+                      "art": {
+                        "kind": "path",
+                        "d": "M12 -93 Q17 -96 23 -93 Q26 -91 18 -87 Q14 -87 12 -93Z",
+                        "fill": "#261e32",
+                        "stroke": "#261e32",
+                        "stroke_width": 1
+                      }
+                    },
+                    {
+                      "id": "freckles",
+                      "art": {
+                        "kind": "path",
+                        "d": "M-15 -88 L-14 -88 M-10 -85 L-9 -85 M-6 -88 L-5 -88",
+                        "fill": "none",
+                        "stroke": "#9f3831",
+                        "stroke_width": 2.5
+                      }
+                    },
+                    {
+                      "id": "mouth",
+                      "default": "smile",
+                      "choices": {
+                        "smile": {
+                          "kind": "path",
+                          "d": "M8 -83 Q13 -78 18 -86 Q22 -81 26 -84",
+                          "fill": "none",
+                          "stroke": "#261e32",
+                          "stroke_width": 2.4
+                        },
+                        "flat": {
+                          "kind": "path",
+                          "d": "M9 -81 L23 -81",
+                          "fill": "none",
+                          "stroke": "#261e32",
+                          "stroke_width": 2.5
+                        },
+                        "teeth": {
+                          "kind": "path",
+                          "d": "M6 -84 Q13 -81 27 -84 Q25 -76 12 -78 Z",
+                          "fill": "#fff",
+                          "stroke": "#261e32",
+                          "stroke_width": 1.9
+                        },
+                        "talk": {
+                          "kind": "path",
+                          "d": "M6 -83 Q17 -80 27 -84 Q24 -72 15 -74 Q8 -74 6 -83Z",
+                          "fill": "#81303b",
+                          "stroke": "#261e32",
+                          "stroke_width": 2
+                        },
+                        "round": {
+                          "kind": "path",
+                          "d": "M12 -81 C12 -89 23 -89 23 -81 C23 -73 12 -73 12 -81Z",
+                          "fill": "#652536",
+                          "stroke": "#261e32",
+                          "stroke_width": 2
+                        },
+                        "gasp": {
+                          "kind": "path",
+                          "d": "M3 -84 Q13 -89 27 -85 Q28 -69 16 -69 Q6 -68 3 -84Z",
+                          "fill": "#79293b",
+                          "stroke": "#261e32",
+                          "stroke_width": 2
+                        },
+                        "wince": {
+                          "kind": "path",
+                          "d": "M5 -76 Q16 -88 27 -79",
+                          "fill": "none",
+                          "stroke": "#261e32",
+                          "stroke_width": 3
+                        }
+                      }
+                    }
+                  ],
+                  "pivot": [
+                    0,
+                    -99
+                  ]
+                }
+              ],
+              "pivot": [
+                0,
+                -65
+              ]
+            },
+            {
+              "id": "arm",
+              "children": [
+                {
+                  "id": "sleeve",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-17 -52 Q-4 -52 21 -49 L22 -32 Q-3 -27 -19 -31 C-31 -34 -33 -49 -17 -52Z",
+                    "fill": "#e77b32",
+                    "stroke": "#261e32",
+                    "stroke_width": 2.8
+                  }
+                }
+              ],
+              "pivot": [
+                -17,
+                -42
+              ],
+              "aim": "elbow",
+              "length": 38
+            },
+            {
+              "id": "lower",
+              "children": [
+                {
+                  "id": "wrist",
+                  "art": {
+                    "kind": "path",
+                    "d": "M-5 -8 Q8 -11 32 -9 L36 8 Q23 11 -4 9 C-12 7 -12 -5 -5 -8Z",
+                    "fill": "#ffbd46",
+                    "stroke": "#261e32",
+                    "stroke_width": 2.6
+                  }
+                },
+                {
+                  "id": "hem",
+                  "art": {
+                    "kind": "path",
+                    "d": "M26 -10 L35 -10 L36 10 L25 10Z",
+                    "fill": "#28b9af",
+                    "stroke": "#261e32",
+                    "stroke_width": 2
+                  }
+                }
+              ],
+              "pivot": [
+                0,
+                0
+              ],
+              "origin": "elbow",
+              "aim": "wrist",
+              "length": 36
+            },
+            {
+              "id": "hand",
+              "children": [
+                {
+                  "id": "fingers",
+                  "default": "loose",
+                  "choices": {
+                    "loose": {
+                      "kind": "path",
+                      "d": "M0 -6 Q6 -14 10 -7 C22 -7 20 5 14 7 Q9 13 0 6Z",
+                      "fill": "#ffebbf",
+                      "stroke": "#261e32",
+                      "stroke_width": 2.6
+                    },
+                    "point": {
+                      "kind": "path",
+                      "d": "M0 -5 Q0 -15 11 -9 L26 -10 Q34 -8 27 -4 L17 -2 Q22 3 17 5 Q16 12 3 8 L0 6Z",
+                      "fill": "#ffebbf",
+                      "stroke": "#261e32",
+                      "stroke_width": 2.4
+                    },
+                    "open": {
+                      "kind": "path",
+                      "d": "M0 -5 Q4 -21 9 -17 L9 -9 Q23 -24 23 -15 L16 -6 Q33 -12 28 -5 L19 1 Q31 6 23 9 L9 7 Q0 9 0 -5Z",
+                      "fill": "#ffebbf",
+                      "stroke": "#261e32",
+                      "stroke_width": 2.4
+                    }
+                  }
+                }
+              ],
+              "pivot": [
+                0,
+                0
+              ],
+              "origin": "wrist"
+            }
+          ],
+          "pivot": [
+            0,
+            0
+          ]
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apple",
+      "children": [
+        {
+          "id": "stem",
+          "art": {
+            "kind": "path",
+            "d": "M-1 14 Q6 22 2 33 L6 34 Q12 19 4 12Z",
+            "fill": "#ad5735",
+            "stroke": "#261e32",
+            "stroke_width": 2
+          }
+        },
+        {
+          "id": "leaf",
+          "art": {
+            "kind": "path",
+            "d": "M7 25 Q15 12 30 23 Q24 37 7 25Z",
+            "fill": "#8aca55",
+            "stroke": "#261e32",
+            "stroke_width": 2.3
+          }
+        },
+        {
+          "id": "fruit",
+          "art": {
+            "kind": "path",
+            "d": "M0 -19 C21 -31 33 4 19 19 Q11 25 0 20 Q-11 26 -21 15 C-33 0 -17 -29 0 -19Z",
+            "fill": "#ff4c42",
+            "stroke": "#261e32",
+            "stroke_width": 3
+          }
+        },
+        {
+          "id": "fruitShade",
+          "art": {
+            "kind": "path",
+            "d": "M-23 -4 Q-12 18 10 13 Q16 14 22 5 Q19 26 0 18 Q-19 26 -23 -4Z",
+            "fill": "#c42747",
+            "stroke": "none",
+            "stroke_width": 3
+          }
+        },
+        {
+          "id": "shine",
+          "art": {
+            "kind": "path",
+            "d": "M5 -13 Q12 -16 15 -7",
+            "fill": "none",
+            "stroke": "#fff6a0",
+            "stroke_width": 5
+          }
+        },
+        {
+          "id": "dimple",
+          "art": {
+            "kind": "path",
+            "d": "M-6 15 Q0 11 5 15",
+            "fill": "none",
+            "stroke": "#962a42",
+            "stroke_width": 2
+          }
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "trail",
+      "art": {
+        "kind": "path",
+        "d": "M400 158 Q501 138 574 81 Q523 135 400 158Z M449 134 L534 91 L486 121Z M482 148 L556 116 L525 134Z",
+        "fill": "#ffdd92",
+        "stroke": "none",
+        "stroke_width": 3
+      }
+    },
+    {
+      "id": "shock",
+      "art": {
+        "kind": "path",
+        "d": "M313 92 L302 70 L315 75 L327 51 L328 79 L345 75 L331 96 L324 84Z",
+        "fill": "#ffe07f",
+        "stroke": "#261e32",
+        "stroke_width": 2
+      }
+    }
+  ]
+}

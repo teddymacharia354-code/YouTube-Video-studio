@@ -12,6 +12,7 @@ Phase order (do not skip; each phase has a gate):
   studio.py status                         phase table: which artifacts exist, which gate is next
   studio.py gate <phase|all>               validate a phase's artifacts (exit 1 + reasons on failure)
   studio.py style [--preset ..|--accent ..]  lock palette/type/motion tokens for every engine
+  studio.py produce <story.json|project.toon> --out <dir>  compile, inspect or render directed shots
   studio.py capture <html> ...             deterministic frame capture (canvas/HTML engines) -> mp4/mov
   studio.py sfx events.json ...            synthesise SFX for animation segments
   studio.py compose [timeline.json]        stitch segments + overlays + audio + captions -> out/master.mp4
@@ -228,14 +229,14 @@ def gate_plan(p):
     if not (p / "style" / "style-lock.json").exists(): errs.append("run `studio.py style` first (style/style-lock.json): consistency across engines depends on it")
     try:
         T = json.loads(read(p, "timeline.json") or "{}")
-        if not T.get("segments"): errs.append("timeline.json has no segments yet (declare planned segments with engine + src path)")
+        if not (T.get("segments") or T.get("shots")): errs.append("timeline.json needs planned segments or directed shots")
     except Exception as e:
         errs.append(f"timeline.json invalid: {e}")
     return errs
 
 
 def gate_build(p):
-    outs = [p / "out" / n for n in ("draft.mp4", "master.mp4")]
+    outs = [p / "out" / n for n in ("draft.mp4", "master.mp4", "video.mp4")]
     return [] if any(o.exists() and o.stat().st_size > 10000 for o in outs) else ["no rendered out/draft.mp4 or out/master.mp4 (run studio.py compose)"]
 
 
@@ -349,6 +350,7 @@ def cmd_review(a):
 def cmd_deliver(a):
     p = proj(a)
     src = Path(a.video) if a.video else p / "out" / "master.mp4"
+    if not a.video and not src.exists(): src = p / "out" / "video.mp4"
     if not src.exists(): sys.exit(f"{src} not found")
     if not a.force and not run_gate(p, "review", quiet=True):
         print("review gate not passed:"); [print("  -", e) for e in GATES["review"](p)]
@@ -357,14 +359,21 @@ def cmd_deliver(a):
     slug = p.name
     master = fin / f"{slug}_master.mp4"
     shutil.copy2(src, master)
-    probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(master)], capture_output=True, text=True).stdout)
+    try:
+        from production.quality import probe as media_probe
+        from toonforge.render.ffmpeg import executable
+        probe = media_probe(master)
+        ffmpeg = executable()
+    except ImportError:
+        ffmpeg = "ffmpeg"
+        probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(master)], capture_output=True, text=True).stdout)
     vs = next(s for s in probe["streams"] if s["codec_type"] == "video")
     W, H = int(vs["width"]), int(vs["height"])
     made = [master.name]
 
     def enc(name, vf, crf=18, extra=()):
         o = fin / name
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(master), "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+        subprocess.run([ffmpeg, "-threads", "1", "-filter_threads", "1", "-y", "-loglevel", "error", "-i", str(master), "-vf", vf, "-c:v", "libx264", "-threads", "1", "-preset", "medium", "-crf", str(crf),
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", *extra, str(o)], check=True)
         made.append(name)
     plats = a.platforms.split(",") if a.platforms else (["shorts"] if H > W else ["youtube"])
@@ -374,9 +383,9 @@ def cmd_deliver(a):
         if W >= H: enc(f"{slug}_youtube_1920x1080.mp4", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2")
     if "x" in plats: enc(f"{slug}_x_720p.mp4", "scale='min(1280,iw)':-2", 23)
     # poster = frame 0 unless a better time given
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a.poster_t), "-i", str(master), "-frames:v", "1", "-update", "1", str(fin / f"{slug}_poster.png")])
+    subprocess.run([ffmpeg, "-threads", "1", "-filter_threads", "1", "-y", "-loglevel", "error", "-ss", str(a.poster_t), "-i", str(master), "-frames:v", "1", "-update", "1", str(fin / f"{slug}_poster.png")])
     made.append(f"{slug}_poster.png")
-    for srt in list(p.glob("*.srt")) + list(p.glob("audio/*.srt")) + list(p.glob("captions/*.srt")):
+    for srt in list(p.glob("*.srt")) + list(p.glob("audio/*.srt")) + list(p.glob("captions/*.srt")) + list(p.glob("out/*.srt")):
         shutil.copy2(srt, fin / srt.name); made.append(srt.name)
     rep = json.loads(read(p, "qa/report.json") or "{}")
     ho = [f"# Hand-off - {slug}", "", f"Master: out/final/{master.name}", f"Spec: {W}x{H}, {float(probe['format']['duration']):.1f}s",
@@ -433,4 +442,14 @@ def main():
 
 
 if __name__ == "__main__":
+    import os, sys
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    root = Path(os.environ.get("TOONFORGE_ROOT", here.parents[1] / "Codex-gen"))
+    python = root / ".venv/bin/python"
+    if sys.argv[1:2] == ["produce"]:
+        runtime = str(python) if python.exists() else sys.executable
+        os.execv(runtime, [runtime, str(here / "produce.py"), *sys.argv[2:]])
+    if sys.argv[1:2] in (["review"],["deliver"]) and python.exists() and Path(sys.prefix)!=python.parent.parent:
+        os.execv(str(python),[str(python),*sys.argv])
     main()

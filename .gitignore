@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+/benchmarks/*/*/cache/
+.ruff_cache/
+.pytest_cache/
+.shot-cache/
+/benchmarks/echo/master/tmp*/
+/benchmarks/echo/master/*-check.mp4
+
+# Local worker receipts include deployment-specific resource identifiers.
+/benchmarks/**/*.receipt.json

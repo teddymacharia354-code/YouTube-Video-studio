@@ -77,9 +77,9 @@ With no niche selected (a one-off video) skip the niche files but still do the c
 
 | Mode | Use when | Engine(s) | Read |
 |---|---|---|---|
-| **ANIMATION** | story, comedy, fights, mascots, painterly art films | `stickman-rig` (code-drawn IK stick figures, action), `cartoon-motion` (character design, expressions, rigs, SVG/Blender), `art-motion` (35 art styles, 9 explainer grammars, narrated films), `cartoon-3d-shorts` (stylised 3D) | `06-engine-animation.md` |
-| **HTML-EXPLAINER** | teaching, data, diagrams, product/tech/finance, kinetic type, "just HTML explaining" | `html-explainer` (23 style templates, GSAP, word-level hard captions, TTS, deterministic render, covers) | `05-engine-html-explainer.md` |
-| **HYBRID** | explanation that needs characters/story, or characters that need charts/diagrams | segment-and-stitch: each scene rendered by its best engine, joined by `compose.py` on ONE narration clock + shared style lock; alpha overlays for charts-over-character | `09-hybrid-composition.md` |
+| **ANIMATION** | original 2D acting, effects, illustrated sequences | `toonforge-studio` via `vs produce` with editable artwork, rigs or independent cels. Use `cartoon-3d-shorts` only for explicit 3D | [Directed production](docs/unified/performance.md) |
+| **HTML-EXPLAINER** | charts, typography, diagrams and interfaces | `vs produce` with frame-seekable HTML/GSAP plates from `html-explainer` | [Directed production](docs/unified/performance.md) |
+| **HYBRID** | illustrated subjects and graphics in the same story | `vs produce` composites both on the same shot clock | [Directed production](docs/unified/performance.md) |
 | **PROMO** | launch/promo film, product demo, motion graphics over footage | `video-director` (Remotion) + `content-kit/remotion-cut` + voice/image/sound specialists | `07-engine-remotion.md` |
 | **FOOTAGE** | talking head, interview, screen recording, long-to-short, captions only | `askitar-editing`, `ai-video-marketing` rough-cut/transcribe/subtitles/zoom, `video-director/footage.md` | `08-engine-footage.md` |
 
@@ -87,6 +87,8 @@ Default format: shorts/reels/tiktok 1080x1920 @30fps; YouTube 1920x1080 @30fps. 
 Voice, music, images: `references/10-voice-sound-images.md`.
 
 ## 4. How to build (phase 5 in one paragraph)
+
+For routed 2D, explainer and hybrid work, direct a shot list from the script. Use `vs produce story.json --out out/production --resume`. Review the rendered video and editable project. Use the assembly workflow below only when external segments require it. Avoid adding narration or captions twice.
 
 Fix the **clock first**: with narration, the voice is the clock (generate VO, get word timings, build everything to
 those seconds); without narration, the music or the planned beat map is the clock. Lock the style
@@ -101,11 +103,8 @@ segments, overlays, audio and captions in `timeline.json`, then `vs compose --dr
 
 - **One style lock, one timeline, one clock.** Palette, fonts, line weight, character sheet, easing set and camera
   grammar come from `style/style-lock.json`. All engines render to the same size/fps/pixel format.
-- **Same character = same drawing.** Characters come from one rig/sheet. Never regenerate a character per scene; copy the sheet
-  and the rig constants. Different engines may not redraw the same character.
-- **Motion has a cause and a direction.** Entrances ease out, exits ease in (~75% as long); no linear easing; springs with damping >= 0.7;
-  something new every 2-4 s; deliberate holds (0.3-0.75 s before the payoff); one dominant direction per film; cuts land mid-motion
-  with matched axis and speed; no idle wobble as filler.
+- **Character identity.** Share the approved design and palette across shots. Redraw the silhouette, expression or perspective when the view changes.
+- **Acting.** Use `flow` through passing keys, deliberate holds at rests and stage targets for planted limbs. Drive contact with the actual moving surface. Inspect the silhouettes, foot roll, reach, recoil and settle in decoded frames. Keep timing specific to the script.
 - **Hook = frame 0.** Motion in the first 0.5 s, the promise visible and readable muted, <=12 spoken words, frame 0 is the thumbnail.
 - **Sound is half the film.** Every visible state change that should sound has a cue; music ducks under voice; master -14 LUFS, peak <= -1.5 dBTP.
 - **Captions inside safe zones**, 2-4 words at a time for shorts, sourced from word timings (never interpolated).

@@ -1,0 +1,170 @@
+{
+  "bytes": 6819530,
+  "sha256": "47122b6e7dedacaf7fb8597d8e638813a100fd2f19b361283f22e5c6bbeb08f4",
+  "streams": [
+    {
+      "codec_type": "video",
+      "index": 0,
+      "codec_name": "h264",
+      "duration": 15.0,
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24",
+      "r_frame_rate": "24/1",
+      "pix_fmt": "yuv420p"
+    },
+    {
+      "codec_type": "audio",
+      "index": 1,
+      "codec_name": "aac",
+      "duration": 15.0
+    }
+  ],
+  "decoded": {
+    "frames": 360,
+    "sample_width": 160,
+    "sample_height": 90,
+    "mean_pixel_change": 0.01630129434421039,
+    "hold_threshold": 0.0003921568627450981,
+    "longest_hold_start_frame": 308,
+    "longest_hold_end_frame": 316,
+    "longest_hold_frames": 9,
+    "width": 1280,
+    "height": 720,
+    "fps": 24.0,
+    "duration_seconds": 15.0,
+    "duration_source": "video",
+    "has_audio": true,
+    "audio_duration": 15.0,
+    "video_codec": "h264",
+    "longest_hold_seconds": 0.375
+  },
+  "dialogue": [
+    {
+      "frame": 65,
+      "offset_ms": -0.3333333333333333,
+      "correlation": 0.8679081797599792
+    },
+    {
+      "frame": 101,
+      "offset_ms": -0.3333333333333333,
+      "correlation": 0.9214013814926147
+    },
+    {
+      "frame": 317,
+      "offset_ms": -0.3333333333333333,
+      "correlation": 0.8890533447265625
+    }
+  ],
+  "solved_button_max_error_px": 2.1184291441043398e-13,
+  "contact_frames": 15,
+  "stance_max_error_design_units": 1.4210854715202004e-14,
+  "press_pixels": {
+    "first": {
+      "start": 170,
+      "fill_separation": [
+        14,
+        9,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        5,
+        6,
+        9,
+        18,
+        27
+      ],
+      "visible_wall": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        17
+      ]
+    },
+    "master": {
+      "start": 170,
+      "fill_separation": [
+        20,
+        13,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        14,
+        29,
+        42
+      ],
+      "visible_wall": [
+        9,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        17,
+        31
+      ]
+    }
+  },
+  "performance": {
+    "duration": 10.0
+  },
+  "explainer": {
+    "duration": 2.0
+  },
+  "hybrid": {
+    "duration": 2.5
+  },
+  "gsap": {
+    "duration": 4.5
+  }
+}

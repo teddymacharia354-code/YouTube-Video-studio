@@ -13,13 +13,13 @@ import argparse, json, os, re
 SIG = {
     "footage": r"\b(interview|talking[- ]head|podcast|raw footage|my recording|rough cut|b-?roll|clean up my|cut my|trim my|retakes?|reel from)\b",
     "promo": r"\b(promo|launch|product demo|brand film|trailer|ad\b|advert|commercial|sizzle|saas|app demo|logo (sting|reveal))\b",
-    "explainer": r"\b(explain|explainer|how .{1,30} works?|why does|what is|teach|tutorial|lesson|science|data|chart|statistics|timeline|history of|infographic|comparison|framework|process|steps?)\b",
-    "animation": r"\b(story|fight|battle|chase|comedy|skit|funny|character|cartoon|stickman|mascot|animation|animated|scene|dialogue|talking (face|character))\b",
+    "explainer": r"\b(explain|explainer|how .{1,30} works?|why does|what is|teach|tutorial|lesson|plotted (path|curve)|science|data|graphs?|diagrams?|charts?|statistics|timeline|history of|infographic|comparison|framework|process|steps?)\b",
+    "animation": r"\b(story|fight|battle|chase|comedy|skit|funny|characters?|cartoon|stickman|mascot|animation|animated|scene|dialogue|talking (face|character))\b",
     "stickman": r"\b(stickman|stick figure|fight|chase|parkour|action|punch|kick|dance)\b",
-    "character": r"\b(mascot|character (design|sheet|acting)|expressions?|lip[- ]?sync|talking character|rig(ged)?|svg character)\b",
+    "character": r"\b(presenter|presents|gestures?|mascot|character (design|sheet|acting)|expressions?|lip[- ]?sync|talking character|rig(ged)?|svg character)\b",
     "art": r"\b(ghibli|monet|impression|van gogh|ink painting|8-?bit|pixel|vaporwave|bauhaus|cubis|rembrandt|art history|painting|painterly|watercolou?r|woodcut|style of)\b",
     "html": r"\b(html|css|gsap|motion graphics?|mg video|kinetic (type|text)|data viz|dashboard|infographic)\b",
-    "hybrid": r"\b(both|hybrid|combine|mix(ed)?|animation (and|with|\+) (html|explainer|charts?)|explainer (and|with|\+) animation|characters? (and|with) (charts?|data))\b",
+    "hybrid": r"\b(hybrid|animation (and|with|\+) (html|explainer|charts?)|explainer (and|with|\+) animation|characters? (and|with) (charts?|data))\b",
     "3d": r"\b(3d|blender|three\.?js|cinematic 3d)\b",
 }
 STYLES = {
@@ -37,6 +37,15 @@ PLAT = {"shorts": (1080, 1920, 30), "reels": (1080, 1920, 30), "tiktok": (1080, 
 def score(text):
     t = text.lower()
     return {k: len(re.findall(p, t)) for k, p in SIG.items()}
+
+
+def production_mode(brief):
+    signals = score(brief)
+    graphics = signals["explainer"] or signals["html"]
+    performance = signals["character"] or signals["stickman"] or signals["art"] or signals["animation"]
+    if signals["hybrid"] or (graphics and performance):
+        return "HYBRID"
+    return "HTML-EXPLAINER" if graphics else "ANIMATION"
 
 
 def main():
@@ -73,23 +82,17 @@ def main():
         mode, primary = "PROMO", "remotion-video-director"
         eng = ["video-director (Remotion)", "voice-direction", "image-generation", "sound-design/cinetic cues"]
         reasons.append("promo/launch/demo language")
-    elif s["hybrid"] or (s["explainer"] >= 1 and s["animation"] >= 1 and s["stickman"] + s["character"] + s["art"] >= 1):
-        mode, primary = "HYBRID", "html-explainer + animation engine"
-        anim = "stickman-rig" if s["stickman"] else ("cartoon-motion" if s["character"] else ("art-motion" if s["art"] else "stickman-rig"))
-        eng = ["html-explainer (data/diagram/explainer scenes)", f"{anim} (character/story scenes)", "compose.py (single timeline)", "style_lock.py (shared tokens)"]
-        reasons.append("both explanation (data/diagrams) and narrative/character cues -> segment-and-stitch hybrid")
-    elif s["explainer"] > s["animation"] or s["html"]:
-        mode, primary = "HTML-EXPLAINER", "html-explainer"
-        eng = ["html-explainer", "voice-direction or edge-tts", "compose.py (captions/music if needed)"]
-        reasons.append("information-dense explanation / motion graphics -> deterministic HTML+GSAP frames")
+    elif s["3d"]:
+        mode,primary="ANIMATION","cartoon-3d-shorts"
+        eng=[primary]
+        reasons.append("Explicit 3D request")
     else:
-        mode = "ANIMATION"
-        if s["art"]: primary = "art-motion"
-        elif s["character"]: primary = "cartoon-motion"
-        elif s["3d"]: primary = "cartoon-3d-shorts"
-        else: primary = "stickman-rig"
-        eng = [primary, "capture_frames.py", "sfx_synth.py", "compose.py"]
-        reasons.append(f"story/character/action brief -> {primary}")
+        mode = production_mode(a.brief)
+        primary = "toonforge-studio"
+        eng = [primary]
+        if mode in {"HYBRID","HTML-EXPLAINER"}:
+            eng.append("html-explainer")
+        reasons.append("Use the storyboard to refine the suggested mode for each shot.")
     if nd:
         if nd.get("mode"): mode = nd["mode"]; reasons.append(f"niche '{a.niche}' default mode")
         if nd.get("primary_engine"): primary = nd["primary_engine"]
@@ -105,9 +108,15 @@ def main():
     if os.path.exists(reg_f):
         for e in json.load(open(reg_f)).get("engines", []):
             if any(re.search(k, a.brief, re.I) for k in e.get("keywords", [])): extra.append(f"{e['name']} (registered: {e['skill_docs'][0] if e.get('skill_docs') else e['path']})")
+    if primary in ("stickman-rig","art-motion","cartoon-motion","html-explainer"):
+        primary="toonforge-studio"
+        eng=[primary]+(["html-explainer"] if "HTML" in mode or mode=="HYBRID" else [])
     eng += extra
     key = "footage" if mode == "FOOTAGE" else "promo" if mode == "PROMO" else "explainer" if "HTML" in mode or mode == "HYBRID" else \
         ("art" if primary == "art-motion" else "character" if primary == "cartoon-motion" else "stickman")
+    if primary=="toonforge-studio":
+        key="directed"
+        STYLES[key]=["Derive shape language, line, palette and motion from the brief and design sheet"]
     dur = a.duration or (45 if plat in ("shorts", "reels", "tiktok") else 240)
     confidence = "high" if max(s.values()) >= 2 else ("medium" if max(s.values()) == 1 else "low (brief is vague: decide, log the assumption, or ask ONE batched question)")
     res = {
@@ -115,7 +124,7 @@ def main():
         "format": {"width": w, "height": h, "fps": fps}, "duration_hint_s": dur,
         "style_candidates": STYLES.get(key, []), "signals": {k: v for k, v in s.items() if v}, "reasons": reasons, "confidence": confidence,
         "pipeline": ["1 research", "2 hooks", "3 script", "4 plan+style lock", "5 build", "6 review rendered video", "7 deliver"],
-        "notes": ["Hybrid = render each scene with its best engine, stitch with compose.py on ONE narration clock",
+        "notes": ["For directed 2D work use studio.py produce and one shot list for all layers, narration and captions",
                   "Always lock style first (style_lock.py) so engines share palette/type/line/motion"],
     }
     if a.json:

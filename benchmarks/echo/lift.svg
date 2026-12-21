@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="432" viewBox="0 0 768 432">
+<path d="M-60 -60H843V500H-60Z" fill="#14233a"/>
+<path d="M65 -44H688V358H65Z" fill="#264962"/>
+<path d="M104 -34H641V317H104Z" fill="#39697a"/>
+<path d="M126 300V46L164 7H580L620 46V300Z" fill="#477e85" stroke="#72a39a" stroke-width="6"/>
+<path d="M168 90H436V310H168Z" fill="#518d90"/>
+<path d="M167 30V305M190 30V305M445 30V305M463 30V305M602 30V305" stroke="#315971" stroke-width="3"/>
+<path d="M110 273H616V290H102Z M91 26H671L646 45H111Z" fill="#e6a765" stroke="#281e38" stroke-width="4"/>
+<path d="M118 47L176 47L430 322H373Z M190 47H229L474 322H445Z" fill="#fff1c9" opacity=".09"/>
+<path d="M481 126L517 91L555 126V291L517 327L481 291Z" fill="#221c34" stroke="#f0b163" stroke-width="6"/>
+<path d="M491 130L517 106L545 130V282L517 305L491 282Z" fill="#39334c"/>
+<path d="M532 154C529 142 504 143 504 164C503 188 534 187 533 164H520" stroke="#ffdb7f" stroke-width="7" fill="none"/>
+<path d="M504 257L517 268L531 257 M504 269L517 280L531 269" stroke="#ffdb7f" stroke-width="5" fill="none"/>
+<path d="M-21 343H820V490H-21Z" fill="#273348"/>
+<path d="M61 348H668L726 459H28Z" fill="#54667c"/>
+<path d="M83 355H653M55 411H671" stroke="#b58768" stroke-width="6"/>
+<path d="M-14 -34H92V467H-14Z M652 -22H833V453H652Z" fill="#171933"/>
+<path d="M88 -24V452M654 -26V454" stroke="#bb7058" stroke-width="10"/>
+</svg>
