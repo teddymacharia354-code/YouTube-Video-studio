@@ -254,7 +254,12 @@ def evaluate(node, values, variants):
         target = values[node["aim"]]
         dx, dy = target[0] - pivot[0] - x, target[1] - pivot[1] - y
         angle += math.degrees(math.atan2(dy, dx))
-        sx *= math.hypot(dx, dy) / node["length"]
+        # Rigid artwork keeps its proportions; only the vector limb stretches.
+        if not node.get("rigid"):
+            sx *= math.hypot(dx, dy) / node["length"]
+    if "limits" in node:
+        low, high = node["limits"]
+        angle = max(low, min(high, angle))
     matrix = multiply(
         transform(x, y, angle, sx, sy, pivot), element.get("transform", IDENTITY)
     )

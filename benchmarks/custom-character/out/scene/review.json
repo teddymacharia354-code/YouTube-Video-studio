@@ -1,0 +1,19 @@
+{
+  "frames": 386,
+  "sample_width": 160,
+  "sample_height": 90,
+  "mean_pixel_change": 0.0038782712748399017,
+  "hold_threshold": 0.0003921568627450981,
+  "longest_hold_start_frame": 0,
+  "longest_hold_end_frame": 2,
+  "longest_hold_frames": 3,
+  "width": 960,
+  "height": 540,
+  "fps": 24.0,
+  "duration_seconds": 16.083333333333332,
+  "duration_source": "video",
+  "has_audio": true,
+  "audio_duration": 16.083333333333332,
+  "video_codec": "h264",
+  "longest_hold_seconds": 0.125
+}
