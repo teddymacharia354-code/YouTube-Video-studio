@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "checks": {
+    "validate_pip": true,
+    "validate_bram": true,
+    "attachment_ik": true,
+    "rigid_aim": true,
+    "layers_and_proportions": true,
+    "continuity": true,
+    "held_prop": true,
+    "procedural_vs_custom": true,
+    "rendered_videos": true
+  },
+  "details": {
+    "validate_pip": {
+      "ok": true,
+      "character": "pip",
+      "name": "Pip the Lamplighter",
+      "format": "video-studio/custom-character/1",
+      "parts": 23,
+      "errors": [],
+      "warnings": [],
+      "suggestions": [],
+      "computed_layer_order": [
+        "shadow",
+        "hair_back",
+        "far_foot",
+        "far_shin",
+        "far_thigh",
+        "far_hand",
+        "far_forearm",
+        "far_upper_arm",
+        "upper_leg_near",
+        "lower_leg_near",
+        "foot_near",
+        "torso",
+        "clothing",
+        "scarf",
+        "head",
+        "eyes",
+        "brows",
+        "mouth",
+        "hair_front",
+        "cap",
+        "hand_near",
+        "forearm_near",
+        "upper_arm_near"
+      ],
+      "computed_height": 334
+    },
+    "validate_bram": {
+      "ok": true,
+      "character": "bram",
+      "name": "Bram the Clockmaker",
+      "format": "video-studio/custom-character/1",
+      "parts": 24,
+      "errors": [],
+      "warnings": [],
+      "suggestions": [],
+      "computed_layer_order": [
+        "shadow",
+        "hair_back",
+        "far_foot",
+        "far_shin",
+        "far_thigh",
+        "far_hand",
+        "far_forearm",
+        "far_upper_arm",
+        "upper_leg_near",
+        "lower_leg_near",
+        "foot_near",
+        "torso",
+        "clothing",
+        "head",
+        "eyes",
+        "brows",
+        "mouth",
+        "glasses",
+        "moustache",
+        "hair_front",
+        "cap",
+        "hand_near",
+        "forearm_near",
+        "upper_arm_near"
+      ],
+      "computed_height": 313
+    },
+    "attachment_ik": {
+      "grip_stage": [
+        425.0,
+        325.0
+      ],
+      "expected_stage": [
+        425,
+        325
+      ],
+      "error_px": 0.0,
+      "wrist_local": [
+        30.0,
+        -31.0
+      ],
+      "ok": true
+    },
+    "rigid_aim": {
+      "matrix_scale_x": 1.0,
+      "matrix_scale_y": 1.0,
+      "ok": true
+    },
+    "layers_and_proportions": {
+      "torso_order": [
+        "torso_art",
+        "clothing",
+        "scarf",
+        "head"
+      ],
+      "head_order": [
+        "hair_back",
+        "head_art",
+        "eyes",
+        "brows",
+        "mouth",
+        "hair_front",
+        "cap"
+      ],
+      "declared_height": 305,
+      "computed_height": 334,
+      "height_delta_pct": 8.68,
+      "ok": true
+    },
+    "continuity": {
+      "hashes": [
+        {
+          "pip": "70b7fe7380b11054",
+          "bram": "a86bbb2563133989"
+        },
+        {
+          "pip": "70b7fe7380b11054",
+          "bram": "a86bbb2563133989"
+        },
+        {
+          "pip": "70b7fe7380b11054",
+          "bram": "a86bbb2563133989"
+        }
+      ],
+      "stable": true,
+      "rendered_head_art_identical_across_shots": true,
+      "ok": true
+    },
+    "held_prop": {
+      "samples": [
+        {
+          "frame": 78,
+          "handle_screen": [
+            357.01,
+            311.18
+          ],
+          "gold_pixels_near_hand": 582,
+          "gold_centroid": [
+            369.85,
+            343.86
+          ],
+          "offset_from_handle": [
+            12.85,
+            32.68
+          ]
+        },
+        {
+          "frame": 100,
+          "handle_screen": [
+            369.5,
+            350.98
+          ],
+          "gold_pixels_near_hand": 648,
+          "gold_centroid": [
+            377.61,
+            379.92
+          ],
+          "offset_from_handle": [
+            8.11,
+            28.94
+          ]
+        },
+        {
+          "frame": 124,
+          "handle_screen": [
+            372.76,
+            354.17
+          ],
+          "gold_pixels_near_hand": 620,
+          "gold_centroid": [
+            381.85,
+            382.18
+          ],
+          "offset_from_handle": [
+            9.09,
+            28.01
+          ]
+        }
+      ],
+      "centroid_drift_px": 6.038,
+      "ok": true
+    },
+    "procedural_vs_custom": {
+      "legacy_mean_pixel_change": 0.07655,
+      "custom_mean_pixel_change": 0.03167,
+      "legacy_svg_paths": 72,
+      "custom_svg_images": 23,
+      "ok": true
+    },
+    "rendered_videos": {
+      "files": {
+        "test": {
+          "bytes": 1785947,
+          "frames": 260,
+          "mean_pixel_change": 0.00194
+        },
+        "scene": {
+          "bytes": 5500147,
+          "frames": 386,
+          "mean_pixel_change": 0.00388
+        }
+      },
+      "ok": true
+    }
+  },
+  "custom_character": {
+    "pip": "pip",
+    "bram": "bram"
+  },
+  "note": "Rendered against the production build path with an API-compatible ToonForge test runtime; run the same commands in the real ToonForge environment before release approval."
+}

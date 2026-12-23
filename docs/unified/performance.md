@@ -27,4 +27,8 @@ Render to fresh directories. For a small host, check memory and disk before star
 - Save with --compile to obtain project.toon and captions.srt. Pass that project with --patch edits.json --isolate and a fresh --out directory to confine a native drawing change to one frame. Render its neighbors too. Bake repeatable creative changes into the storyboard or art source before recompiling.
 - Inspect the decoded files. Review contact, silhouettes and gaze before and after the intended beat. Compare voice waveforms with the mix, then inspect mouth closures visually. Measure integrated loudness and true peak after AAC. An automated pass alone cannot judge acting.
 
+## Custom artwork characters
+
+To animate original layered 2D drawings with the same rig, motion, acting and shot pipeline, see [Custom artwork characters](custom-characters.md). The adapter compiles a persistent `video-studio/custom-character/1` definition into ordinary rig nodes whose artwork is PNG/SVG image elements; it does not replace the vector character path, HTML Explainer or HYBRID mode. A worked proof and rendered scene live in [benchmarks/custom-character](../../benchmarks/custom-character/README.md).
+
 Shared implementation lives in scripts/production. The motion solver contains no episode artwork. The tests use another drawing rig with a moving table, plus a pixel test of a pen on paper after project serialization. They also verify independent cel editing, reusable shot caches, mesh deformation, modes, audio and video decoding.

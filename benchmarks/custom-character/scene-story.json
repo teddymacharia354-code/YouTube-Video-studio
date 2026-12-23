@@ -1,0 +1,2473 @@
+{
+ "title": "Pip & Bram \u2022 The Workshop Lantern",
+ "width": 960,
+ "height": 540,
+ "fps": 24,
+ "target_lufs": -14,
+ "brief": "Two original custom-artwork characters meet outside the workshop, place and pick up the same lantern, and speak across three camera shots on one continuous street set.",
+ "profiles": {
+  "default": {
+   "voice": "af_bella",
+   "speed": 1.0,
+   "visemes": {
+    "A": "flat",
+    "B": "teeth",
+    "C": "small",
+    "D": "open",
+    "E": "oh",
+    "F": "tiny",
+    "G": "bit",
+    "H": "grin",
+    "X": "flat"
+   }
+  }
+ },
+ "subtitles": {
+  "size": 22,
+  "back": "#1b2436",
+  "color": "#fff8e8"
+ },
+ "shots": [
+  {
+   "id": "wide_walk_in",
+   "name": "Wide exterior - Pip arrives with the lantern",
+   "intent": "Introduce both custom characters in one continuous wide shot. Pip walks in carrying the lantern and Bram waves from the workshop.",
+   "frames": 164,
+   "focus": [
+    480,
+    280
+   ],
+   "set": "assets/street.svg",
+   "cast": [
+    {
+     "character": "characters/pip.json",
+     "namespace": "pip",
+     "xy": [
+      140,
+      356
+     ]
+    },
+    {
+     "character": "characters/bram.json",
+     "namespace": "bram",
+     "xy": [
+      700,
+      388
+     ]
+    }
+   ],
+   "rig": {
+    "nodes": [
+     {
+      "id": "lantern_table",
+      "art": "assets/lantern_table.svg"
+     },
+     {
+      "id": "lantern_pip",
+      "attach_to": "pip",
+      "art": "assets/lantern_held.svg"
+     },
+     {
+      "id": "lantern_bram",
+      "attach_to": "bram",
+      "art": "assets/lantern_held.svg"
+     }
+    ],
+    "bindings": {
+     "lantern_pip": {
+      "from": "pip_wrist",
+      "rest": [
+       0,
+       0
+      ]
+     },
+     "lantern_bram": {
+      "from": "bram_wrist",
+      "rest": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "actions": [
+    {
+     "tracks": {
+      "pip.xy": [
+       [
+        0,
+        [
+         140,
+         356
+        ],
+        "hold"
+       ],
+       [
+        2,
+        [
+         140,
+         356
+        ],
+        "flow"
+       ],
+       [
+        6,
+        [
+         200.0,
+         351.24
+        ],
+        "flow"
+       ],
+       [
+        10,
+        [
+         213.33,
+         351.67
+        ],
+        "flow"
+       ],
+       [
+        14,
+        [
+         226.67,
+         354.96
+        ],
+        "flow"
+       ],
+       [
+        18,
+        [
+         240.0,
+         353.06
+        ],
+        "flow"
+       ],
+       [
+        22,
+        [
+         253.33,
+         351.03
+        ],
+        "flow"
+       ],
+       [
+        26,
+        [
+         266.67,
+         352.28
+        ],
+        "flow"
+       ],
+       [
+        30,
+        [
+         280.0,
+         356.0
+        ],
+        "flow"
+       ],
+       [
+        34,
+        [
+         293.33,
+         352.28
+        ],
+        "flow"
+       ],
+       [
+        38,
+        [
+         306.67,
+         351.03
+        ],
+        "flow"
+       ],
+       [
+        42,
+        [
+         320.0,
+         353.06
+        ],
+        "flow"
+       ],
+       [
+        46,
+        [
+         333.33,
+         354.96
+        ],
+        "flow"
+       ],
+       [
+        50,
+        [
+         346.67,
+         351.67
+        ],
+        "flow"
+       ],
+       [
+        54,
+        [
+         360.0,
+         351.24
+        ],
+        "flow"
+       ],
+       [
+        60,
+        [
+         380,
+         356
+        ],
+        "hold"
+       ],
+       [
+        150,
+        [
+         380,
+         356
+        ],
+        "smooth"
+       ],
+       [
+        164,
+        [
+         382,
+         356
+        ],
+        "hold"
+       ]
+      ],
+      "pip_foot": [
+       [
+        0,
+        [
+         170,
+         454
+        ],
+        "hold"
+       ],
+       [
+        2,
+        [
+         170,
+         454
+        ],
+        "flow"
+       ],
+       [
+        24,
+        [
+         220,
+         434
+        ],
+        "flow"
+       ],
+       [
+        30,
+        [
+         270,
+         454
+        ],
+        "hold"
+       ],
+       [
+        46,
+        [
+         320,
+         434
+        ],
+        "flow"
+       ],
+       [
+        60,
+        [
+         370,
+         454
+        ],
+        "hold"
+       ],
+       [
+        164,
+        [
+         370,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "pip_farFoot": [
+       [
+        0,
+        [
+         190,
+         454
+        ],
+        "hold"
+       ],
+       [
+        2,
+        [
+         190,
+         454
+        ],
+        "flow"
+       ],
+       [
+        16,
+        [
+         240,
+         434
+        ],
+        "flow"
+       ],
+       [
+        30,
+        [
+         290,
+         454
+        ],
+        "hold"
+       ],
+       [
+        38,
+        [
+         340,
+         434
+        ],
+        "flow"
+       ],
+       [
+        46,
+        [
+         390,
+         454
+        ],
+        "hold"
+       ],
+       [
+        164,
+        [
+         390,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "pip_reach": [
+       [
+        0,
+        [
+         -26,
+         0
+        ],
+        "hold"
+       ],
+       [
+        164,
+        [
+         -26,
+         10
+        ],
+        "smooth"
+       ]
+      ],
+      "pip_head.angle": [
+       [
+        0,
+        -3,
+        "smooth"
+       ],
+       [
+        30,
+        3,
+        "smooth"
+       ],
+       [
+        60,
+        0,
+        "smooth"
+       ],
+       [
+        70,
+        -8,
+        "smooth"
+       ],
+       [
+        90,
+        2,
+        "smooth"
+       ],
+       [
+        110,
+        -7,
+        "smooth"
+       ],
+       [
+        135,
+        0,
+        "smooth"
+       ],
+       [
+        164,
+        4,
+        "smooth"
+       ]
+      ],
+      "pip_torso.angle": [
+       [
+        0,
+        2,
+        "smooth"
+       ],
+       [
+        30,
+        -2,
+        "smooth"
+       ],
+       [
+        60,
+        0,
+        "smooth"
+       ],
+       [
+        80,
+        4,
+        "smooth"
+       ],
+       [
+        120,
+        -3,
+        "smooth"
+       ],
+       [
+        164,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip_far_upper_arm.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        8,
+        -22,
+        "flow"
+       ],
+       [
+        16,
+        22,
+        "flow"
+       ],
+       [
+        24,
+        -22,
+        "flow"
+       ],
+       [
+        32,
+        22,
+        "flow"
+       ],
+       [
+        40,
+        -22,
+        "flow"
+       ],
+       [
+        48,
+        22,
+        "flow"
+       ],
+       [
+        58,
+        0,
+        "smooth"
+       ],
+       [
+        164,
+        0,
+        "smooth"
+       ]
+      ],
+      "bram.xy": [
+       [
+        0,
+        [
+         700,
+         388
+        ],
+        "hold"
+       ],
+       [
+        164,
+        [
+         700,
+         388
+        ],
+        "smooth"
+       ]
+      ],
+      "bram_foot": [
+       [
+        0,
+        [
+         684,
+         454
+        ],
+        "hold"
+       ],
+       [
+        164,
+        [
+         684,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "bram_farFoot": [
+       [
+        0,
+        [
+         716,
+         454
+        ],
+        "hold"
+       ],
+       [
+        164,
+        [
+         716,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "bram_reach": [
+       [
+        0,
+        [
+         -48,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        90,
+        [
+         -48,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        98,
+        [
+         -52,
+         -122
+        ],
+        "out"
+       ],
+       [
+        106,
+        [
+         -62,
+         -118
+        ],
+        "flow"
+       ],
+       [
+        114,
+        [
+         -54,
+         -126
+        ],
+        "flow"
+       ],
+       [
+        122,
+        [
+         -64,
+         -116
+        ],
+        "flow"
+       ],
+       [
+        132,
+        [
+         -50,
+         -120
+        ],
+        "smooth"
+       ],
+       [
+        142,
+        [
+         -48,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        164,
+        [
+         -48,
+         4
+        ],
+        "smooth"
+       ]
+      ],
+      "bram_hand_near.choice": [
+       [
+        0,
+        "relax",
+        "hold"
+       ],
+       [
+        96,
+        "open",
+        "hold"
+       ],
+       [
+        140,
+        "relax",
+        "hold"
+       ]
+      ],
+      "bram_hand_near.angle": [
+       [
+        0,
+        0,
+        "hold"
+       ],
+       [
+        98,
+        -18,
+        "flow"
+       ],
+       [
+        106,
+        18,
+        "flow"
+       ],
+       [
+        114,
+        -18,
+        "flow"
+       ],
+       [
+        122,
+        18,
+        "flow"
+       ],
+       [
+        132,
+        -10,
+        "flow"
+       ],
+       [
+        140,
+        0,
+        "hold"
+       ]
+      ],
+      "bram_head.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        40,
+        -8,
+        "smooth"
+       ],
+       [
+        80,
+        -6,
+        "smooth"
+       ],
+       [
+        100,
+        -12,
+        "smooth"
+       ],
+       [
+        120,
+        4,
+        "smooth"
+       ],
+       [
+        138,
+        -2,
+        "smooth"
+       ],
+       [
+        164,
+        0,
+        "smooth"
+       ]
+      ],
+      "bram_torso.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        40,
+        4,
+        "smooth"
+       ],
+       [
+        100,
+        -4,
+        "smooth"
+       ],
+       [
+        140,
+        2,
+        "smooth"
+       ],
+       [
+        164,
+        0,
+        "smooth"
+       ]
+      ],
+      "bram_far_upper_arm.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        100,
+        18,
+        "smooth"
+       ],
+       [
+        140,
+        -8,
+        "smooth"
+       ],
+       [
+        164,
+        0,
+        "smooth"
+       ]
+      ],
+      "lantern_table.opacity": [
+       [
+        0,
+        0,
+        "hold"
+       ]
+      ],
+      "lantern_pip.opacity": [
+       [
+        0,
+        1,
+        "hold"
+       ]
+      ],
+      "lantern_bram.opacity": [
+       [
+        0,
+        0,
+        "hold"
+       ]
+      ],
+      "camera": [
+       [
+        0,
+        [
+         0,
+         -10,
+         0,
+         1.0
+        ],
+        "smooth"
+       ],
+       [
+        60,
+        [
+         -8,
+         -10,
+         0,
+         1.03
+        ],
+        "smooth"
+       ],
+       [
+        164,
+        [
+         4,
+         -10,
+         0,
+         1.02
+        ],
+        "smooth"
+       ]
+      ]
+     }
+    }
+   ],
+   "dialogue": [
+    {
+     "frame": 62,
+     "text": "Evening, Bram. I brought the lantern.",
+     "file": "takes/line0.wav",
+     "cues": "takes/line0.json",
+     "mouth": "pip_mouth",
+     "character": "pip"
+    },
+    {
+     "frame": 114,
+     "text": "Ah! The workshop lamp is ready.",
+     "file": "takes/line1.wav",
+     "cues": "takes/line1.json",
+     "mouth": "bram_mouth",
+     "character": "bram"
+    }
+   ],
+   "expressions": [
+    {
+     "frame": 0,
+     "character": "pip",
+     "expression": "neutral"
+    },
+    {
+     "frame": 30,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 112,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 0,
+     "character": "bram",
+     "expression": "neutral"
+    },
+    {
+     "frame": 84,
+     "character": "bram",
+     "expression": "happy"
+    },
+    {
+     "frame": 140,
+     "character": "bram",
+     "expression": "blink"
+    },
+    {
+     "frame": 144,
+     "character": "bram",
+     "expression": "happy"
+    }
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "kind": "step"
+    },
+    {
+     "frame": 15,
+     "kind": "step"
+    },
+    {
+     "frame": 30,
+     "kind": "step"
+    },
+    {
+     "frame": 45,
+     "kind": "step"
+    },
+    {
+     "frame": 62,
+     "kind": "talk"
+    },
+    {
+     "frame": 114,
+     "kind": "talk"
+    }
+   ]
+  },
+  {
+   "id": "closeup_place_light",
+   "name": "Close-up - Pip places the lantern and points up",
+   "intent": "Change the camera to a close shot on the same street set. Pip sets the lantern on the crate and points to the lamp.",
+   "frames": 96,
+   "focus": [
+    320,
+    300
+   ],
+   "set": "assets/street.svg",
+   "cast": [
+    {
+     "character": "characters/pip.json",
+     "namespace": "pip",
+     "xy": [
+      380,
+      356
+     ]
+    },
+    {
+     "character": "characters/bram.json",
+     "namespace": "bram",
+     "xy": [
+      700,
+      388
+     ]
+    }
+   ],
+   "rig": {
+    "nodes": [
+     {
+      "id": "lantern_table",
+      "art": "assets/lantern_table.svg"
+     },
+     {
+      "id": "lantern_pip",
+      "attach_to": "pip",
+      "art": "assets/lantern_held.svg"
+     },
+     {
+      "id": "lantern_bram",
+      "attach_to": "bram",
+      "art": "assets/lantern_held.svg"
+     }
+    ],
+    "bindings": {
+     "lantern_pip": {
+      "from": "pip_wrist",
+      "rest": [
+       0,
+       0
+      ]
+     },
+     "lantern_bram": {
+      "from": "bram_wrist",
+      "rest": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "actions": [
+    {
+     "tracks": {
+      "pip.xy": [
+       [
+        0,
+        [
+         380,
+         356
+        ],
+        "hold"
+       ],
+       [
+        24,
+        [
+         380,
+         359
+        ],
+        "smooth"
+       ],
+       [
+        40,
+        [
+         380,
+         356
+        ],
+        "smooth"
+       ],
+       [
+        96,
+        [
+         380,
+         356
+        ],
+        "smooth"
+       ]
+      ],
+      "pip_foot": [
+       [
+        0,
+        [
+         370,
+         454
+        ],
+        "hold"
+       ],
+       [
+        96,
+        [
+         370,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "pip_farFoot": [
+       [
+        0,
+        [
+         390,
+         454
+        ],
+        "hold"
+       ],
+       [
+        96,
+        [
+         390,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "pip_reach": [
+       [
+        0,
+        [
+         -26,
+         0
+        ],
+        "smooth"
+       ],
+       [
+        8,
+        [
+         -26,
+         0
+        ],
+        "smooth"
+       ],
+       [
+        16,
+        [
+         28,
+         -34
+        ],
+        "smooth"
+       ],
+       [
+        24,
+        [
+         30,
+         -31
+        ],
+        "hold"
+       ],
+       [
+        30,
+        [
+         30,
+         -31
+        ],
+        "smooth"
+       ],
+       [
+        38,
+        [
+         -26,
+         0
+        ],
+        "smooth"
+       ],
+       [
+        44,
+        [
+         -26,
+         0
+        ],
+        "smooth"
+       ],
+       [
+        52,
+        [
+         44,
+         -100
+        ],
+        "out"
+       ],
+       [
+        64,
+        [
+         48,
+         -104
+        ],
+        "flow"
+       ],
+       [
+        76,
+        [
+         44,
+         -100
+        ],
+        "hold"
+       ],
+       [
+        84,
+        [
+         -26,
+         0
+        ],
+        "smooth"
+       ],
+       [
+        96,
+        [
+         -26,
+         4
+        ],
+        "smooth"
+       ]
+      ],
+      "pip_hand_near.choice": [
+       [
+        0,
+        "relax",
+        "hold"
+       ],
+       [
+        10,
+        "open",
+        "hold"
+       ],
+       [
+        74,
+        "point",
+        "hold"
+       ],
+       [
+        82,
+        "relax",
+        "hold"
+       ],
+       [
+        96,
+        "open",
+        "hold"
+       ]
+      ],
+      "pip_hand_near.angle": [
+       [
+        0,
+        0,
+        "hold"
+       ],
+       [
+        46,
+        0,
+        "smooth"
+       ],
+       [
+        52,
+        -10,
+        "smooth"
+       ],
+       [
+        80,
+        0,
+        "smooth"
+       ],
+       [
+        96,
+        0,
+        "hold"
+       ]
+      ],
+      "pip_head.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        8,
+        10,
+        "smooth"
+       ],
+       [
+        24,
+        12,
+        "smooth"
+       ],
+       [
+        34,
+        2,
+        "smooth"
+       ],
+       [
+        46,
+        -16,
+        "smooth"
+       ],
+       [
+        70,
+        -14,
+        "smooth"
+       ],
+       [
+        84,
+        -4,
+        "smooth"
+       ],
+       [
+        96,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip_torso.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        12,
+        5,
+        "smooth"
+       ],
+       [
+        30,
+        0,
+        "smooth"
+       ],
+       [
+        48,
+        -3,
+        "smooth"
+       ],
+       [
+        80,
+        0,
+        "smooth"
+       ],
+       [
+        96,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip_far_upper_arm.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        14,
+        12,
+        "smooth"
+       ],
+       [
+        30,
+        0,
+        "smooth"
+       ],
+       [
+        54,
+        26,
+        "smooth"
+       ],
+       [
+        78,
+        10,
+        "smooth"
+       ],
+       [
+        96,
+        0,
+        "smooth"
+       ]
+      ],
+      "bram.xy": [
+       [
+        0,
+        [
+         700,
+         388
+        ],
+        "hold"
+       ]
+      ],
+      "bram_foot": [
+       [
+        0,
+        [
+         684,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "bram_farFoot": [
+       [
+        0,
+        [
+         716,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "bram_reach": [
+       [
+        0,
+        [
+         -48,
+         4
+        ],
+        "hold"
+       ]
+      ],
+      "lantern_table.opacity": [
+       [
+        0,
+        0,
+        "hold"
+       ],
+       [
+        24,
+        1,
+        "hold"
+       ]
+      ],
+      "lantern_pip.opacity": [
+       [
+        0,
+        1,
+        "hold"
+       ],
+       [
+        24,
+        1,
+        "hold"
+       ],
+       [
+        25,
+        0,
+        "hold"
+       ]
+      ],
+      "lantern_bram.opacity": [
+       [
+        0,
+        0,
+        "hold"
+       ]
+      ],
+      "camera": [
+       [
+        0,
+        [
+         160,
+         -30,
+         0,
+         1.62
+        ],
+        "smooth"
+       ],
+       [
+        44,
+        [
+         164,
+         -28,
+         0,
+         1.68
+        ],
+        "smooth"
+       ],
+       [
+        96,
+        [
+         160,
+         -30,
+         0,
+         1.64
+        ],
+        "smooth"
+       ]
+      ]
+     }
+    }
+   ],
+   "dialogue": [
+    {
+     "frame": 34,
+     "text": "I'll light the street.",
+     "file": "takes/line2.wav",
+     "cues": "takes/line2.json",
+     "mouth": "pip_mouth",
+     "character": "pip"
+    }
+   ],
+   "expressions": [
+    {
+     "frame": 0,
+     "character": "pip",
+     "expression": "neutral"
+    },
+    {
+     "frame": 8,
+     "character": "pip",
+     "expression": "thinking"
+    },
+    {
+     "frame": 26,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 46,
+     "character": "pip",
+     "expression": "surprised"
+    },
+    {
+     "frame": 58,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 88,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 0,
+     "character": "bram",
+     "expression": "neutral"
+    }
+   ],
+   "events": [
+    {
+     "frame": 24,
+     "kind": "place"
+    },
+    {
+     "frame": 34,
+     "kind": "talk"
+    },
+    {
+     "frame": 52,
+     "kind": "point"
+    }
+   ]
+  },
+  {
+   "id": "two_shot_pickup",
+   "name": "Medium two-shot - Bram takes the lantern",
+   "intent": "Bram crosses to the crate, picks up the same lantern, and both characters hold continuity into the next cut.",
+   "frames": 126,
+   "focus": [
+    540,
+    325
+   ],
+   "set": "assets/street.svg",
+   "cast": [
+    {
+     "character": "characters/pip.json",
+     "namespace": "pip",
+     "xy": [
+      380,
+      356
+     ]
+    },
+    {
+     "character": "characters/bram.json",
+     "namespace": "bram",
+     "xy": [
+      700,
+      388
+     ]
+    }
+   ],
+   "rig": {
+    "nodes": [
+     {
+      "id": "lantern_table",
+      "art": "assets/lantern_table.svg"
+     },
+     {
+      "id": "lantern_pip",
+      "attach_to": "pip",
+      "art": "assets/lantern_held.svg"
+     },
+     {
+      "id": "lantern_bram",
+      "attach_to": "bram",
+      "art": "assets/lantern_held.svg"
+     }
+    ],
+    "bindings": {
+     "lantern_pip": {
+      "from": "pip_wrist",
+      "rest": [
+       0,
+       0
+      ]
+     },
+     "lantern_bram": {
+      "from": "bram_wrist",
+      "rest": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "actions": [
+    {
+     "tracks": {
+      "bram.xy": [
+       [
+        0,
+        [
+         700,
+         388
+        ],
+        "hold"
+       ],
+       [
+        2,
+        [
+         700,
+         388
+        ],
+        "flow"
+       ],
+       [
+        6,
+        [
+         680.0,
+         383.24
+        ],
+        "flow"
+       ],
+       [
+        10,
+        [
+         666.67,
+         383.67
+        ],
+        "flow"
+       ],
+       [
+        14,
+        [
+         653.33,
+         386.96
+        ],
+        "flow"
+       ],
+       [
+        18,
+        [
+         640.0,
+         385.06
+        ],
+        "flow"
+       ],
+       [
+        22,
+        [
+         626.67,
+         383.03
+        ],
+        "flow"
+       ],
+       [
+        26,
+        [
+         613.33,
+         384.28
+        ],
+        "flow"
+       ],
+       [
+        30,
+        [
+         600.0,
+         388.0
+        ],
+        "flow"
+       ],
+       [
+        34,
+        [
+         586.67,
+         384.28
+        ],
+        "flow"
+       ],
+       [
+        38,
+        [
+         573.33,
+         383.03
+        ],
+        "flow"
+       ],
+       [
+        42,
+        [
+         560.0,
+         385.06
+        ],
+        "flow"
+       ],
+       [
+        46,
+        [
+         546.67,
+         386.96
+        ],
+        "flow"
+       ],
+       [
+        50,
+        [
+         533.33,
+         383.67
+        ],
+        "flow"
+       ],
+       [
+        54,
+        [
+         520.0,
+         383.24
+        ],
+        "flow"
+       ],
+       [
+        60,
+        [
+         500,
+         388
+        ],
+        "hold"
+       ],
+       [
+        96,
+        [
+         500,
+         388
+        ],
+        "smooth"
+       ],
+       [
+        126,
+        [
+         502,
+         388
+        ],
+        "hold"
+       ]
+      ],
+      "bram_farFoot": [
+       [
+        0,
+        [
+         684,
+         454
+        ],
+        "hold"
+       ],
+       [
+        2,
+        [
+         684,
+         454
+        ],
+        "flow"
+       ],
+       [
+        16,
+        [
+         634,
+         436
+        ],
+        "flow"
+       ],
+       [
+        30,
+        [
+         584,
+         454
+        ],
+        "hold"
+       ],
+       [
+        38,
+        [
+         534,
+         436
+        ],
+        "flow"
+       ],
+       [
+        46,
+        [
+         484,
+         454
+        ],
+        "hold"
+       ],
+       [
+        126,
+        [
+         484,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "bram_foot": [
+       [
+        0,
+        [
+         716,
+         454
+        ],
+        "hold"
+       ],
+       [
+        2,
+        [
+         716,
+         454
+        ],
+        "flow"
+       ],
+       [
+        8,
+        [
+         666,
+         436
+        ],
+        "flow"
+       ],
+       [
+        16,
+        [
+         616,
+         454
+        ],
+        "hold"
+       ],
+       [
+        24,
+        [
+         616,
+         454
+        ],
+        "flow"
+       ],
+       [
+        31,
+        [
+         566,
+         436
+        ],
+        "flow"
+       ],
+       [
+        38,
+        [
+         516,
+         454
+        ],
+        "hold"
+       ],
+       [
+        54,
+        [
+         516,
+         454
+        ],
+        "flow"
+       ],
+       [
+        60,
+        [
+         516,
+         454
+        ],
+        "hold"
+       ],
+       [
+        126,
+        [
+         516,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "bram_reach": [
+       [
+        0,
+        [
+         -48,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        8,
+        [
+         -32,
+         10
+        ],
+        "flow"
+       ],
+       [
+        16,
+        [
+         -48,
+         4
+        ],
+        "flow"
+       ],
+       [
+        24,
+        [
+         -34,
+         8
+        ],
+        "flow"
+       ],
+       [
+        32,
+        [
+         -48,
+         4
+        ],
+        "flow"
+       ],
+       [
+        40,
+        [
+         -36,
+         8
+        ],
+        "flow"
+       ],
+       [
+        56,
+        [
+         -52,
+         10
+        ],
+        "flow"
+       ],
+       [
+        62,
+        [
+         -90,
+         -63
+        ],
+        "smooth"
+       ],
+       [
+        68,
+        [
+         -90,
+         -63
+        ],
+        "hold"
+       ],
+       [
+        76,
+        [
+         -60,
+         -38
+        ],
+        "smooth"
+       ],
+       [
+        82,
+        [
+         -48,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        126,
+        [
+         -48,
+         8
+        ],
+        "smooth"
+       ]
+      ],
+      "bram_hand_near.choice": [
+       [
+        0,
+        "relax",
+        "hold"
+       ],
+       [
+        58,
+        "open",
+        "hold"
+       ],
+       [
+        80,
+        "relax",
+        "hold"
+       ]
+      ],
+      "bram_hand_near.angle": [
+       [
+        0,
+        0,
+        "hold"
+       ],
+       [
+        62,
+        -8,
+        "smooth"
+       ],
+       [
+        70,
+        4,
+        "smooth"
+       ],
+       [
+        82,
+        0,
+        "hold"
+       ]
+      ],
+      "bram_head.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        20,
+        -3,
+        "smooth"
+       ],
+       [
+        40,
+        2,
+        "smooth"
+       ],
+       [
+        62,
+        10,
+        "smooth"
+       ],
+       [
+        72,
+        6,
+        "smooth"
+       ],
+       [
+        86,
+        -6,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "bram_torso.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        16,
+        -3,
+        "smooth"
+       ],
+       [
+        36,
+        3,
+        "smooth"
+       ],
+       [
+        64,
+        5,
+        "smooth"
+       ],
+       [
+        84,
+        -2,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "bram_far_upper_arm.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        8,
+        20,
+        "flow"
+       ],
+       [
+        16,
+        -20,
+        "flow"
+       ],
+       [
+        24,
+        20,
+        "flow"
+       ],
+       [
+        32,
+        -20,
+        "flow"
+       ],
+       [
+        40,
+        20,
+        "flow"
+       ],
+       [
+        48,
+        -20,
+        "flow"
+       ],
+       [
+        58,
+        0,
+        "smooth"
+       ],
+       [
+        66,
+        14,
+        "smooth"
+       ],
+       [
+        84,
+        0,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip.xy": [
+       [
+        0,
+        [
+         380,
+         356
+        ],
+        "hold"
+       ],
+       [
+        126,
+        [
+         382,
+         356
+        ],
+        "smooth"
+       ]
+      ],
+      "pip_foot": [
+       [
+        0,
+        [
+         370,
+         454
+        ],
+        "hold"
+       ],
+       [
+        126,
+        [
+         370,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "pip_farFoot": [
+       [
+        0,
+        [
+         390,
+         454
+        ],
+        "hold"
+       ],
+       [
+        126,
+        [
+         390,
+         454
+        ],
+        "hold"
+       ]
+      ],
+      "pip_reach": [
+       [
+        0,
+        [
+         -26,
+         4
+        ],
+        "hold"
+       ],
+       [
+        56,
+        [
+         -26,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        66,
+        [
+         -74,
+         -80
+        ],
+        "smooth"
+       ],
+       [
+        84,
+        [
+         -70,
+         -74
+        ],
+        "smooth"
+       ],
+       [
+        100,
+        [
+         -26,
+         4
+        ],
+        "smooth"
+       ],
+       [
+        126,
+        [
+         -26,
+         4
+        ],
+        "smooth"
+       ]
+      ],
+      "pip_hand_near.choice": [
+       [
+        0,
+        "open",
+        "hold"
+       ],
+       [
+        60,
+        "open",
+        "hold"
+       ],
+       [
+        126,
+        "open",
+        "hold"
+       ]
+      ],
+      "pip_hand_near.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        66,
+        -24,
+        "flow"
+       ],
+       [
+        72,
+        22,
+        "flow"
+       ],
+       [
+        78,
+        -22,
+        "flow"
+       ],
+       [
+        84,
+        20,
+        "flow"
+       ],
+       [
+        92,
+        0,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip_head.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        50,
+        -6,
+        "smooth"
+       ],
+       [
+        70,
+        4,
+        "smooth"
+       ],
+       [
+        92,
+        -8,
+        "smooth"
+       ],
+       [
+        110,
+        0,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip_torso.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        66,
+        -3,
+        "smooth"
+       ],
+       [
+        96,
+        2,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "pip_far_upper_arm.angle": [
+       [
+        0,
+        0,
+        "smooth"
+       ],
+       [
+        66,
+        22,
+        "smooth"
+       ],
+       [
+        84,
+        -16,
+        "smooth"
+       ],
+       [
+        100,
+        8,
+        "smooth"
+       ],
+       [
+        126,
+        0,
+        "smooth"
+       ]
+      ],
+      "lantern_table.opacity": [
+       [
+        0,
+        1,
+        "hold"
+       ],
+       [
+        68,
+        1,
+        "hold"
+       ],
+       [
+        69,
+        0,
+        "hold"
+       ]
+      ],
+      "lantern_pip.opacity": [
+       [
+        0,
+        0,
+        "hold"
+       ]
+      ],
+      "lantern_bram.opacity": [
+       [
+        0,
+        0,
+        "hold"
+       ],
+       [
+        68,
+        0,
+        "hold"
+       ],
+       [
+        69,
+        1,
+        "hold"
+       ]
+      ],
+      "camera": [
+       [
+        0,
+        [
+         -60,
+         -55,
+         0,
+         1.18
+        ],
+        "smooth"
+       ],
+       [
+        50,
+        [
+         -66,
+         -58,
+         0,
+         1.22
+        ],
+        "smooth"
+       ],
+       [
+        126,
+        [
+         -64,
+         -56,
+         0,
+         1.2
+        ],
+        "smooth"
+       ]
+      ]
+     }
+    }
+   ],
+   "dialogue": [
+    {
+     "frame": 70,
+     "text": "Perfect. Let's begin.",
+     "file": "takes/line3.wav",
+     "cues": "takes/line3.json",
+     "mouth": "bram_mouth",
+     "character": "bram"
+    }
+   ],
+   "expressions": [
+    {
+     "frame": 0,
+     "character": "bram",
+     "expression": "neutral"
+    },
+    {
+     "frame": 52,
+     "character": "bram",
+     "expression": "thinking"
+    },
+    {
+     "frame": 68,
+     "character": "bram",
+     "expression": "happy"
+    },
+    {
+     "frame": 104,
+     "character": "bram",
+     "expression": "happy"
+    },
+    {
+     "frame": 0,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 60,
+     "character": "pip",
+     "expression": "happy"
+    },
+    {
+     "frame": 110,
+     "character": "pip",
+     "expression": "happy"
+    }
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "kind": "step"
+    },
+    {
+     "frame": 15,
+     "kind": "step"
+    },
+    {
+     "frame": 30,
+     "kind": "step"
+    },
+    {
+     "frame": 45,
+     "kind": "step"
+    },
+    {
+     "frame": 69,
+     "kind": "pickup"
+    },
+    {
+     "frame": 70,
+     "kind": "talk"
+    }
+   ]
+  }
+ ]
+}

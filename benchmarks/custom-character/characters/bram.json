@@ -1,0 +1,723 @@
+{
+ "format": "video-studio/custom-character/1",
+ "id": "bram",
+ "name": "Bram the Clockmaker",
+ "version": "1.0.0",
+ "description": "Round clockmaker with spectacles and a flat cap.",
+ "canvas": {
+  "width": 240,
+  "height": 320
+ },
+ "proportions": {
+  "height": 268,
+  "head_ratio": 0.45,
+  "shoulder_width": 78,
+  "leg_length": 66
+ },
+ "identity": {
+  "palette": {
+   "vest": "#d97736",
+   "cap": "#4b5f7d",
+   "trousers": "#435f4d",
+   "glasses": "#c7edf1"
+  },
+  "features": [
+   "round spectacles",
+   "grey moustache",
+   "orange vest",
+   "flat blue cap"
+  ]
+ },
+ "reuse": {
+  "share_across_episodes": true,
+  "scope": "project-and-episodes"
+ },
+ "rig": {
+  "chains": [
+   {
+    "root": [
+     -16,
+     0
+    ],
+    "lengths": [
+     34,
+     34
+    ],
+    "target": "foot",
+    "elbow": "kNear",
+    "wrist": "aNear",
+    "stretch": 1.06,
+    "bend": 1,
+    "space": [
+     {
+      "id": "bram"
+     }
+    ]
+   },
+   {
+    "root": [
+     16,
+     0
+    ],
+    "lengths": [
+     34,
+     34
+    ],
+    "target": "farFoot",
+    "elbow": "kFar",
+    "wrist": "aFar",
+    "stretch": 1.06,
+    "bend": 1,
+    "space": [
+     {
+      "id": "bram"
+     }
+    ]
+   },
+   {
+    "root": [
+     -48,
+     -58
+    ],
+    "lengths": [
+     32,
+     30
+    ],
+    "target": "reach",
+    "elbow": "elbow",
+    "wrist": "wrist",
+    "stretch": 1.08,
+    "bend": -1
+   }
+  ],
+  "nodes": [
+   {
+    "id": "bram",
+    "pivot": [
+     0,
+     0
+    ],
+    "children": [
+     {
+      "id": "shadow"
+     },
+     {
+      "id": "far_thigh",
+      "aim": "kFar",
+      "length": 34
+     },
+     {
+      "id": "far_shin",
+      "origin": "kFar",
+      "aim": "aFar",
+      "length": 34
+     },
+     {
+      "id": "far_foot",
+      "origin": "aFar"
+     },
+     {
+      "id": "upper_leg_near",
+      "aim": "kNear",
+      "length": 34
+     },
+     {
+      "id": "lower_leg_near",
+      "origin": "kNear",
+      "aim": "aNear",
+      "length": 34
+     },
+     {
+      "id": "foot_near",
+      "origin": "aNear"
+     },
+     {
+      "id": "far_upper_arm",
+      "children": [
+       {
+        "id": "far_forearm",
+        "children": [
+         {
+          "id": "far_hand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "torso",
+      "children": [
+       {
+        "id": "clothing"
+       },
+       {
+        "id": "head",
+        "children": [
+         {
+          "id": "hair_back"
+         },
+         {
+          "id": "eyes"
+         },
+         {
+          "id": "brows"
+         },
+         {
+          "id": "mouth"
+         },
+         {
+          "id": "moustache"
+         },
+         {
+          "id": "glasses"
+         },
+         {
+          "id": "hair_front"
+         },
+         {
+          "id": "cap"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "upper_arm_near",
+      "aim": "elbow",
+      "length": 32
+     },
+     {
+      "id": "forearm_near",
+      "origin": "elbow",
+      "aim": "wrist",
+      "length": 30
+     },
+     {
+      "id": "hand_near",
+      "origin": "wrist"
+     }
+    ]
+   }
+  ]
+ },
+ "parts": {
+  "shadow": {
+   "role": "effect",
+   "art": "../art/bram/shadow.png",
+   "pivot": [
+    85,
+    13
+   ],
+   "at": [
+    0,
+    104
+   ],
+   "layer": 0
+  },
+  "far_thigh": {
+   "role": "upper_leg_far",
+   "art": "../art/bram/upper_leg_far.png",
+   "pivot": [
+    8,
+    16
+   ],
+   "at": [
+    16,
+    0
+   ],
+   "layer": 12
+  },
+  "far_shin": {
+   "role": "lower_leg_far",
+   "art": "../art/bram/lower_leg_far.png",
+   "pivot": [
+    8,
+    15
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 11
+  },
+  "far_foot": {
+   "role": "foot_far",
+   "art": "../art/bram/foot_far.png",
+   "pivot": [
+    18,
+    9
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 10
+  },
+  "far_upper_arm": {
+   "role": "upper_arm_far",
+   "art": "../art/bram/far_upper_arm.png",
+   "pivot": [
+    15,
+    8
+   ],
+   "at": [
+    -50,
+    -58
+   ],
+   "layer": 15
+  },
+  "far_forearm": {
+   "role": "forearm_far",
+   "art": "../art/bram/far_forearm.png",
+   "pivot": [
+    14,
+    6
+   ],
+   "at": [
+    -50,
+    -18
+   ],
+   "layer": 14
+  },
+  "far_hand": {
+   "role": "hand_far",
+   "art": "../art/bram/far_hand.png",
+   "pivot": [
+    12,
+    6
+   ],
+   "at": [
+    -50,
+    24
+   ],
+   "layer": 13
+  },
+  "upper_leg_near": {
+   "role": "upper_leg_near",
+   "art": "../art/bram/upper_leg_near.png",
+   "pivot": [
+    8,
+    16
+   ],
+   "at": [
+    -16,
+    0
+   ],
+   "layer": 16
+  },
+  "lower_leg_near": {
+   "role": "lower_leg_near",
+   "art": "../art/bram/lower_leg_near.png",
+   "pivot": [
+    8,
+    15
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 17
+  },
+  "foot_near": {
+   "role": "foot_near",
+   "art": "../art/bram/foot_near.png",
+   "pivot": [
+    18,
+    9
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 18,
+   "attachments": {
+    "sole": [
+     32,
+     24
+    ]
+   }
+  },
+  "torso": {
+   "role": "torso",
+   "art": "../art/bram/torso.png",
+   "pivot": [
+    70,
+    80
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 20,
+   "attachments": {
+    "chest": [
+     70,
+     56
+    ]
+   }
+  },
+  "clothing": {
+   "role": "clothing",
+   "art": "../art/bram/clothing.png",
+   "pivot": [
+    70,
+    80
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 22
+  },
+  "head": {
+   "role": "head",
+   "art": "../art/bram/head.png",
+   "pivot": [
+    65,
+    108
+   ],
+   "at": [
+    0,
+    -72
+   ],
+   "layer": 30,
+   "attachments": {
+    "top": [
+     65,
+     2
+    ],
+    "chin": [
+     65,
+     112
+    ]
+   }
+  },
+  "hair_back": {
+   "role": "hair_back",
+   "art": "../art/bram/hair_back.png",
+   "pivot": [
+    68,
+    60
+   ],
+   "at": [
+    0,
+    -120
+   ],
+   "layer": 5
+  },
+  "eyes": {
+   "role": "eyes",
+   "art": "../art/bram/eyes_open.png",
+   "pivot": [
+    35,
+    14
+   ],
+   "at": [
+    0,
+    -128
+   ],
+   "layer": 31,
+   "variants": {
+    "open": "../art/bram/eyes_open.png",
+    "blink": "../art/bram/eyes_blink.png",
+    "happy": "../art/bram/eyes_happy.png",
+    "wide": "../art/bram/eyes_wide.png"
+   },
+   "default": "open"
+  },
+  "brows": {
+   "role": "brows",
+   "art": "../art/bram/brows_neutral.png",
+   "pivot": [
+    36,
+    8
+   ],
+   "at": [
+    0,
+    -145
+   ],
+   "layer": 32,
+   "variants": {
+    "neutral": "../art/bram/brows_neutral.png",
+    "up": "../art/bram/brows_up.png",
+    "down": "../art/bram/brows_down.png",
+    "worried": "../art/bram/brows_worried.png"
+   },
+   "default": "neutral"
+  },
+  "mouth": {
+   "role": "mouth",
+   "art": "../art/bram/mouth_flat.png",
+   "pivot": [
+    26,
+    13
+   ],
+   "at": [
+    0,
+    -100
+   ],
+   "layer": 33,
+   "variants": {
+    "flat": "../art/bram/mouth_flat.png",
+    "teeth": "../art/bram/mouth_teeth.png",
+    "small": "../art/bram/mouth_small.png",
+    "open": "../art/bram/mouth_open.png",
+    "oh": "../art/bram/mouth_oh.png",
+    "tiny": "../art/bram/mouth_tiny.png",
+    "bit": "../art/bram/mouth_bit.png",
+    "grin": "../art/bram/mouth_grin.png",
+    "smile": "../art/bram/mouth_smile.png",
+    "frown": "../art/bram/mouth_frown.png",
+    "gasp": "../art/bram/mouth_gasp.png"
+   },
+   "default": "flat"
+  },
+  "moustache": {
+   "role": "accessory",
+   "art": "../art/bram/moustache.png",
+   "pivot": [
+    44,
+    12
+   ],
+   "at": [
+    0,
+    -110
+   ],
+   "layer": 34
+  },
+  "glasses": {
+   "role": "accessory",
+   "art": "../art/bram/glasses.png",
+   "pivot": [
+    57,
+    18
+   ],
+   "at": [
+    0,
+    -128
+   ],
+   "layer": 33.5
+  },
+  "hair_front": {
+   "role": "hair_front",
+   "art": "../art/bram/hair_front.png",
+   "pivot": [
+    66,
+    30
+   ],
+   "at": [
+    0,
+    -165
+   ],
+   "layer": 35
+  },
+  "cap": {
+   "role": "accessory",
+   "art": "../art/bram/cap.png",
+   "pivot": [
+    73,
+    34
+   ],
+   "at": [
+    0,
+    -162
+   ],
+   "layer": 36,
+   "attachments": {
+    "brim": [
+     20,
+     36
+    ]
+   }
+  },
+  "upper_arm_near": {
+   "role": "upper_arm_near",
+   "art": "../art/bram/upper_arm_near.png",
+   "pivot": [
+    8,
+    14
+   ],
+   "at": [
+    -48,
+    -58
+   ],
+   "layer": 42
+  },
+  "forearm_near": {
+   "role": "forearm_near",
+   "art": "../art/bram/forearm_near.png",
+   "pivot": [
+    8,
+    13
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 41
+  },
+  "hand_near": {
+   "role": "hand_near",
+   "art": "../art/bram/hand_near_relax.png",
+   "pivot": [
+    7,
+    14
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "layer": 40,
+   "variants": {
+    "relax": "../art/bram/hand_near_relax.png",
+    "point": "../art/bram/hand_near_point.png",
+    "open": "../art/bram/hand_near_open.png"
+   },
+   "default": "relax",
+   "attachments": {
+    "grip": [
+     22,
+     14
+    ],
+    "tip": [
+     31,
+     14
+    ]
+   }
+  }
+ },
+ "expressions": {
+  "neutral": {
+   "eyes": "open",
+   "brows": "neutral",
+   "mouth": "flat"
+  },
+  "happy": {
+   "eyes": "happy",
+   "brows": "up",
+   "mouth": "grin"
+  },
+  "surprised": {
+   "eyes": "wide",
+   "brows": "up",
+   "mouth": "gasp"
+  },
+  "sad": {
+   "eyes": "open",
+   "brows": "worried",
+   "mouth": "frown"
+  },
+  "thinking": {
+   "eyes": "open",
+   "brows": "down",
+   "mouth": "small"
+  },
+  "talk": {
+   "eyes": "open",
+   "brows": "neutral",
+   "mouth": "teeth"
+  },
+  "blink": {
+   "eyes": "blink",
+   "brows": "neutral",
+   "mouth": "flat"
+  }
+ },
+ "required_expressions": [
+  "neutral",
+  "happy",
+  "surprised",
+  "sad"
+ ],
+ "visemes": [
+  "flat",
+  "teeth",
+  "small",
+  "open",
+  "oh",
+  "tiny",
+  "bit",
+  "grin"
+ ],
+ "attachments": {
+  "hand_near.grip": {
+   "node": "hand_near",
+   "point": [
+    22,
+    14
+   ]
+  },
+  "head.top": {
+   "node": "head",
+   "point": [
+    65,
+    2
+   ]
+  },
+  "torso.chest": {
+   "node": "torso",
+   "point": [
+    70,
+    56
+   ]
+  }
+ },
+ "clothing": {
+  "vest": "torso+clothing",
+  "shirt": "torso",
+  "trousers": "upper_leg+lower_leg",
+  "boots": "foot"
+ },
+ "accessories": {
+  "glasses": "glasses",
+  "moustache": "moustache",
+  "cap": "cap"
+ },
+ "constraints": {
+  "rotation_limits": {
+   "head": [
+    -22,
+    22
+   ],
+   "torso": [
+    -9,
+    11
+   ],
+   "far_upper_arm": [
+    -65,
+    65
+   ],
+   "far_forearm": [
+    -60,
+    60
+   ]
+  },
+  "max_stretch": 1.08
+ },
+ "layer_order": [
+  "shadow",
+  "hair_back",
+  "far_foot",
+  "far_shin",
+  "far_thigh",
+  "far_hand",
+  "far_forearm",
+  "far_upper_arm",
+  "upper_leg_near",
+  "lower_leg_near",
+  "foot_near",
+  "torso",
+  "clothing",
+  "head",
+  "eyes",
+  "brows",
+  "mouth",
+  "glasses",
+  "moustache",
+  "hair_front",
+  "cap",
+  "hand_near",
+  "forearm_near",
+  "upper_arm_near"
+ ]
+}

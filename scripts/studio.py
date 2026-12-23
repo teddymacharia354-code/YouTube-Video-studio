@@ -13,6 +13,7 @@ Phase order (do not skip; each phase has a gate):
   studio.py gate <phase|all>               validate a phase's artifacts (exit 1 + reasons on failure)
   studio.py style [--preset ..|--accent ..]  lock palette/type/motion tokens for every engine
   studio.py produce <story.json|project.toon> --out <dir>  compile, inspect or render directed shots
+  studio.py character validate|repair|compile|preview <character.json>  custom artwork characters
   studio.py capture <html> ...             deterministic frame capture (canvas/HTML engines) -> mp4/mov
   studio.py sfx events.json ...            synthesise SFX for animation segments
   studio.py compose [timeline.json]        stitch segments + overlays + audio + captions -> out/master.mp4
@@ -399,7 +400,7 @@ def cmd_deliver(a):
     print("delivered:\n  " + "\n  ".join(str(fin / m) for m in made))
 
 
-PASS = {"niche": "niche.py", "add-engine": "add_engine.py", "route": "route.py", "capture": "capture_frames.py", "sfx": "sfx_synth.py", "compose": "compose.py", "style": "style_lock.py", "doctor": "doctor.py"}
+PASS = {"niche": "niche.py", "add-engine": "add_engine.py", "route": "route.py", "capture": "capture_frames.py", "sfx": "sfx_synth.py", "compose": "compose.py", "style": "style_lock.py", "doctor": "doctor.py", "character": "character.py"}
 
 
 def main():

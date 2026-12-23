@@ -14,11 +14,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from toonforge.studio.editor import apply_batch  # noqa: E402
 from toonforge.studio.model import Project, next_by_id  # noqa: E402
 from toonforge.studio.render import export_video, frame_markup  # noqa: E402
-from production import assets, motion, sound  # noqa: E402
+from production import assets, characters, motion, sound  # noqa: E402
 
 
 def mode(shot):
-    drawing = any(shot.get(k) for k in ("set", "rig", "art", "cels"))
+    drawing = any(shot.get(k) for k in ("set", "rig", "art", "cels", "character", "cast"))
     if shot.get("html"):
         selected = "hybrid" if drawing else "html"
     elif drawing:
@@ -99,9 +99,25 @@ def build(spec, base, work, cache):
             ],
         )
         folder.mkdir()
+        rig, cast_meta = characters.resolve_shot_rig(spec, shot, base)
+        cast_tracks = {}
+        cast_tracks.update(cast_meta.get("initial_tracks", {}))
+        cast_tracks.update(cast_meta.get("expression_tracks", {}))
+        if cast_tracks:
+            shot = {**shot, "actions": [{"tracks": cast_tracks}, *shot.get("actions", [])]}
         audio, poses, captions = sound.dialogue(
             shot, fps, spec.get("profiles", {}), base, cache
         )
+        for node_name, cues in poses.items():
+            details = next(_find_nodes(rig.get("nodes", []), node_name), None)
+            if details is None:
+                raise ValueError(f"Dialogue mouth node {node_name!r} is not in the rig")
+            if "choices" in details:
+                missing = sorted(set(cues.values()) - set(details["choices"]))
+                if missing:
+                    raise ValueError(
+                        f"Mouth node {node_name!r} has no viseme variants {missing}; available: {', '.join(sorted(details['choices']))}"
+                    )
         tracks.extend((p, t + offset, g, r) for p, t, g, r in audio)
         for t in shot.get("audio", []):
             tracks.append(
@@ -113,10 +129,6 @@ def build(spec, base, work, cache):
             srt.append(
                 f"{len(srt) + 1}\n{sound.timestamp(a + offset / fps)} --> {sound.timestamp(b + offset / fps)}\n{text}\n"
             )
-        rig = shot.get("rig", {})
-        if isinstance(rig, str):
-            rig = json.loads((base / rig).read_text())
-
         def import_node(node):
             if "art" in node:
                 node["art"] = assets.load(node["art"], base)
@@ -129,6 +141,8 @@ def build(spec, base, work, cache):
             import_node(node)
         for key, value in rig.get("drawings", {}).items():
             rig["drawings"][key] = assets.load(value, base)
+        if rig.get("characters"):
+            rig["character"] = rig["characters"][0]
         scenery = assets.load(shot.get("set"), base)
         previous = {}
         drawings = {int(frame): cel for frame, cel in shot.get("cels", {}).items()}
@@ -203,6 +217,13 @@ def build(spec, base, work, cache):
     if mix:
         project = apply_batch(project, [dict(op="audio.add", audio=mix)])
     return project, "\n".join(srt)
+
+
+def _find_nodes(items, name):
+    for item in items:
+        if item.get("id") == name:
+            yield item
+        yield from _find_nodes(item.get("children", []), name)
 
 
 def isolated_edits(project, edits):

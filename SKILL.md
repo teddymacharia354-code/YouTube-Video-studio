@@ -77,7 +77,7 @@ With no niche selected (a one-off video) skip the niche files but still do the c
 
 | Mode | Use when | Engine(s) | Read |
 |---|---|---|---|
-| **ANIMATION** | original 2D acting, effects, illustrated sequences | `toonforge-studio` via `vs produce` with editable artwork, rigs or independent cels. Use `cartoon-3d-shorts` only for explicit 3D | [Directed production](docs/unified/performance.md) |
+| **ANIMATION** | original 2D acting, effects, illustrated sequences | `toonforge-studio` via `vs produce` with editable artwork, rigs, custom artwork characters or independent cels. Use `cartoon-3d-shorts` only for explicit 3D | [Directed production](docs/unified/performance.md), [Custom artwork characters](docs/unified/custom-characters.md) |
 | **HTML-EXPLAINER** | charts, typography, diagrams and interfaces | `vs produce` with frame-seekable HTML/GSAP plates from `html-explainer` | [Directed production](docs/unified/performance.md) |
 | **HYBRID** | illustrated subjects and graphics in the same story | `vs produce` composites both on the same shot clock | [Directed production](docs/unified/performance.md) |
 | **PROMO** | launch/promo film, product demo, motion graphics over footage | `video-director` (Remotion) + `content-kit/remotion-cut` + voice/image/sound specialists | `07-engine-remotion.md` |
